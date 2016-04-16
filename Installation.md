@@ -1,0 +1,76 @@
+## STEP 1: Get your Mailgun account ##
+
+  [Sign up here.](https://mailgun.com/signup)
+
+## STEP 2: Set up schema ##
+  
+  You can install the API in any schema that has the following grants:
+
+```
+    grant create procedure to myschema;
+    grant execute on apex_util to myschema;
+    grant execute on apex_json to myschema;
+    grant execute on utl_http to myschema;
+    grant execute on apex_debug_message to myschema;
+    grant execute on dbms_output to myschema;
+```
+
+## STEP 3: Set up https connectivity to Mailgun server ##
+
+Your Oracle database server needs to be able to connect to the Mailgun API via Secure HTTP. There are two methods I can suggest to do this:
+
+1. Oracle wallet
+2. Reverse proxy
+
+### Method 1: Oracle Wallet ###
+
+  1. Create Network ACL for https://api.mailgun.net (see example below)
+  2. Add the mailgun https certificate to your Oracle wallet
+  
+### Method 2: Reverse Proxy ###
+
+  1. Set up a reverse proxy on your server to https://api.mailgun.net
+  2. Create Network ACL for http://yourserver (see example below)
+  3. Edit the MAILGUN_API_URL value in the package body
+  
+### NETWORK ACL example ###
+
+```
+  begin
+    dbms_network_acl_admin.create_acl (
+      acl          => 'mailgun.xml', 
+      description  => 'Mailgun API',
+      principal    => 'yourschema', -- put your schema here
+      is_grant     => true, 
+      privilege    => 'connect');
+    dbms_network_acl_admin.assign_acl (
+      acl         => 'mailgun.xml',
+      host        => 'api.mailgun.net', 
+      lower_port  => 443);
+    commit;
+  end;
+  /
+```
+
+## STEP 4: Install the API ##
+
+Edit the **mailgun_pkg.pkb** (package body) to insert the following information from your Mailgun account:
+
+```
+MAILGUN_PUBLIC_API_KEY constant varchar2(200) := '...your mailgun public API key...';
+MAILGUN_PRIVATE_API_KEY constant varchar2(200) := '...your mailgun private API key...';
+MAILGUN_MY_DOMAIN constant varchar2(200) := 'your.domain.com';
+```
+
+> WARNING: Make sure to secure this code so that your Private API Key remains secret. For example, instead of inserting the key literally in the code, call a function that retrieves it from some kind of key store on your server. How you do this is up to you.
+
+Run the following scripts to create the package in your schema:
+
+```
+@mailgun_pkg.pks
+@mailgun_pkg.pkb
+```
+
+## STEP 5: Test the API ##
+
+You may adapt and use the supplied [test script](https://github.com/jeffreykemp/mailgun-plsql-api/blob/master/test_mailgun.sql) if you wish.
