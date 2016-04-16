@@ -2,7 +2,7 @@
 
 ## SAMPLE CODE ##
 
-Refer to this script for sample calls to validate email addresses and send emails.
+Refer to [this script](https://github.com/jeffreykemp/mailgun-plsql-api/blob/master/test_mailgun.sql) for sample calls to validate email addresses and send emails.
 
 ## API REFERENCE ##
 
