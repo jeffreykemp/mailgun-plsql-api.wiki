@@ -1,4 +1,6 @@
-* [Installation Instructions]()
+## INSTALLATION ##
+
+Refer to [Installation Instructions](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/Installation).
 
 ## SAMPLE CODE ##
 
@@ -6,7 +8,7 @@ Refer to [this script](https://github.com/jeffreykemp/mailgun-plsql-api/blob/mas
 
 ## API REFERENCE ##
 
-Refer to the [API Documentation]().
+Refer to the [API Documentation](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/API-Reference).
 
 ## Useful Links ##
 
