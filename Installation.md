@@ -33,14 +33,8 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
 
   1. Create Network ACL for https://api.mailgun.net (see example below)
   2. Add the mailgun https certificate to your Oracle wallet
-  
-### Method 2: Reverse Proxy ###
 
-  1. Set up a reverse proxy on your server to https://api.mailgun.net (see apache example below)
-  2. Create Network ACL for http://yourserver (see example below)
-  3. Edit the MAILGUN_API_URL value in the package body
-  
-**NETWORK ACL example**
+**NETWORK ACL example (method 1)**
 
 ```
   begin
@@ -58,6 +52,12 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
   end;
   /
 ```
+  
+### Method 2: Reverse Proxy ###
+
+  1. Set up a reverse proxy on your server to https://api.mailgun.net (see apache example below)
+  2. Create Network ACL for http://yourserver (see example below)
+  3. Edit the MAILGUN_API_URL value in the package body
 
 **Reverse proxy example for Apache**
 
@@ -71,6 +71,24 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
 </VirtualHost>
 ```
 
+**NETWORK ACL example (method 2)**
+
+```
+  begin
+    dbms_network_acl_admin.create_acl (
+      acl          => 'mailgun.xml', 
+      description  => 'Mailgun API',
+      principal    => 'yourschema', -- put your schema here
+      is_grant     => true, 
+      privilege    => 'connect');
+    dbms_network_acl_admin.assign_acl (
+      acl         => 'mailgun.xml',
+      host        => 'api.mydomain.com', 
+      lower_port  => 80);
+    commit;
+  end;
+  /
+```
 Using the above example, I would then update the package constant API Base URL:
 
 ```
