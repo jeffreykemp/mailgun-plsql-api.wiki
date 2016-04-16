@@ -1,3 +1,10 @@
+## PREREQUISITES ##
+
+* Oracle Database 11gR2 or later
+* Oracle Application Express 5.0 or later
+
+*(some modification of the code may be required to run this on earlier versions, but it should be feasible)*
+
 ## STEP 1: Get your Mailgun account ##
 
   [Sign up here.](https://mailgun.com/signup)
