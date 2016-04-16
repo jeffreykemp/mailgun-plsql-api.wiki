@@ -1,16 +1,14 @@
-## INSTALLATION ##
+### CONTENTS ###
 
-Refer to [Installation Instructions](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/Installation).
+* **[Why use the Mailgun API?](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/Why-use-the-Mailgun-API%3F)**
 
-## SAMPLE CODE ##
+* **[Installation Instructions](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/Installation)**
 
-Refer to [this script](https://github.com/jeffreykemp/mailgun-plsql-api/blob/master/test_mailgun.sql) for sample calls to validate email addresses and send emails.
+* **[Sample Code](https://github.com/jeffreykemp/mailgun-plsql-api/blob/master/test_mailgun.sql)**
 
-## API REFERENCE ##
+* **[API Reference](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/API-Reference)**
 
-Refer to the [API Documentation](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/API-Reference).
-
-## Useful Links ##
+### Useful Links ###
 
 * [Mailgun](https://mailgun.com)
 * [Mailgun API Documentation](https://documentation.mailgun.com)
