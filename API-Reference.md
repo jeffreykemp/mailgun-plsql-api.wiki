@@ -1,0 +1,54 @@
+## validate_email ##
+
+Validate an email address (procedure version). Parameters are:
+
+* **address** - (required) email address to validate
+* **is_valid** - (OUT) true if the email address appears to be valid
+* **suggestion** - (OUT) suggested correction for email address (may or may not be provided, regardless of whether is_valid is true or false)
+
+## email_is_valid ##
+
+Validate an email address (function wrapper). Parameters are:
+
+* **address** - (required) email address to validate
+
+Returns true if address appears to be valid.
+
+## send_email ##
+
+Sends an email. To add any attachments, call the attach procedures before calling this. Parameters are:
+
+* **p_from_name** - (optional) name of sender
+* **p_from_email** - (required) email address of sender
+* **p_reply_to** - (optional) email address for Reply To
+* **p_to_name** - (optional) name of recipient
+* **p_to_email** - (required) email address of recipient
+* **p_cc** - (optional) email address to CC (carbon copy) the email to
+* **p_bcc** - (optional) email address to BCC (blind carbon copy) the email to
+* **p_subject** - (required) subject line
+* **p_message** - (required) message body - html allowed
+* **p_tag** - (optional) tag for this message (useful for topic-specific unsubscribe functionality)
+
+## attach ##
+
+Call this BEFORE send_email to add an attachment or inline image. Multiple attachments may be added. If inline is true, you can include the image in the email message by:
+```
+<img src="cid:myfilename.jpg">
+```
+
+**Method signature 1 - BLOB**
+
+* **p_file_content** - BLOB data
+* **p_file_name** - File name
+* **p_content_type** - MIME content type, e.g. `image/png`
+* **p_inline** - (optional, defaults to FALSE) - set to TRUE to send an inline image
+
+**Method signature 2 - CLOB**
+
+* **p_file_content** - CLOB data
+* **p_file_name** - File name
+* **p_content_type** - MIME content type, e.g. 'text/plain'
+
+## reset ##
+
+Call this to clear any attachments (note: send_email does this for you) e.g. if your proc raises an exception before it can send the email. No parameters.
