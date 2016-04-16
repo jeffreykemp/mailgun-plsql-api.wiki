@@ -1,4 +1,4 @@
-## validate_email ##
+## PROCEDURE validate_email ##
 
 Validate an email address (procedure version). Parameters are:
 
@@ -6,7 +6,7 @@ Validate an email address (procedure version). Parameters are:
 * **is_valid** - (OUT) true if the email address appears to be valid
 * **suggestion** - (OUT) suggested correction for email address (may or may not be provided, regardless of whether is_valid is true or false)
 
-## email_is_valid ##
+## FUNCTION email_is_valid ##
 
 Validate an email address (function wrapper). Parameters are:
 
@@ -14,7 +14,7 @@ Validate an email address (function wrapper). Parameters are:
 
 Returns true if address appears to be valid.
 
-## send_email ##
+## PROCEDURE send_email ##
 
 Sends an email. To add any attachments, call the attach procedures before calling this. Parameters are:
 
@@ -29,7 +29,7 @@ Sends an email. To add any attachments, call the attach procedures before callin
 * **p_message** - (required) message body - html allowed
 * **p_tag** - (optional) tag for this message (useful for topic-specific unsubscribe functionality)
 
-## attach ##
+## PROCEDURE attach ##
 
 Call this BEFORE send_email to add an attachment or inline image. Multiple attachments may be added. If inline is true, you can include the image in the email message by:
 ```
@@ -49,6 +49,6 @@ Call this BEFORE send_email to add an attachment or inline image. Multiple attac
 * **p_file_name** - File name
 * **p_content_type** - MIME content type, e.g. 'text/plain'
 
-## reset ##
+## PROCEDURE reset ##
 
 Call this to clear any attachments (note: send_email does this for you) e.g. if your proc raises an exception before it can send the email. No parameters.
