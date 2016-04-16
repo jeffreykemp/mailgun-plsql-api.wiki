@@ -56,8 +56,10 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
 ### Method 2: Reverse Proxy ###
 
   1. Set up a reverse proxy on your server to https://api.mailgun.net (see apache example below)
-  2. Create Network ACL for http://yourserver (see example below)
+  2. Create Network ACL for http://api.mydomain.com (see example below)
   3. Edit the MAILGUN_API_URL value in the package body
+
+> Note: I've used api.mydomain.com in this example, but you could choose anything as long as you've set up the DNS to point to your server.
 
 **Reverse proxy example for Apache**
 
@@ -102,7 +104,7 @@ Edit the **mailgun_pkg.pkb** (package body) to insert the following information 
 ```
 MAILGUN_PUBLIC_API_KEY constant varchar2(200) := '...your mailgun public API key...';
 MAILGUN_PRIVATE_API_KEY constant varchar2(200) := '...your mailgun private API key...';
-MAILGUN_MY_DOMAIN constant varchar2(200) := 'your.domain.com';
+MAILGUN_MY_DOMAIN constant varchar2(200) := 'mydomain.com';
 ```
 
 > WARNING: Make sure to secure this code so that your Private API Key remains secret. For example, instead of inserting the key literally in the code, call a function that retrieves it from some kind of key store on your server. How you do this is up to you.
