@@ -99,7 +99,9 @@ MAILGUN_API_URL constant varchar2(200) := 'http://api.mydomain.com/mailgun/v3/';
 
 ## STEP 4: Install the API ##
 
-Edit the **mailgun_pkg.pkb** (package body) to insert the following information from your Mailgun account:
+Download the [latest release](https://github.com/jeffreykemp/mailgun-plsql-api/releases/latest).
+
+Edit **mailgun_pkg.pkb** (package body) to insert the following information from your Mailgun account:
 
 ```
 MAILGUN_PUBLIC_API_KEY constant varchar2(200) := '...your mailgun public API key...';
