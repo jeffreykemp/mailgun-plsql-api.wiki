@@ -57,7 +57,7 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
 
   1. Set up a reverse proxy on your server to https://api.mailgun.net (see apache example below)
   2. Create Network ACL for http://api.mydomain.com (see example below)
-  3. (optional) Edit the MAILGUN_API_URL value in the package body
+  3. (optional) Edit the `g_api_url` value in the package body
 
 > Note: I've used api.mydomain.com in this example, but you could choose anything as long as you've set up the DNS to point to your server.
 
@@ -92,10 +92,10 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
   /
 ```
 Using the above example, I would then update the package constant API Base URL (note that it's now http, not https):
-
 ```
-MAILGUN_API_URL constant varchar2(200) := 'http://api.mydomain.com/mailgun/v3/';
+g_api_url varchar2(200) := 'http://api.mydomain.com/mailgun/v3/';
 ```
+Alternatively, call `mailgun_pkg.init(p_api_url=>'http://api.mydomain.com/mailgun/v3/');` at the start of a session.
 
 ## STEP 4: Install the API ##
 
@@ -103,9 +103,9 @@ Download the [latest release](https://github.com/jeffreykemp/mailgun-plsql-api/r
 
 OPTIONAL: Edit **mailgun_pkg.pkb** (package body) to insert the following information from your Mailgun account:
 ```
-MAILGUN_PUBLIC_API_KEY constant varchar2(200) := '...your mailgun public API key...';
-MAILGUN_PRIVATE_API_KEY constant varchar2(200) := '...your mailgun private API key...';
-MAILGUN_MY_DOMAIN constant varchar2(200) := 'mydomain.com';
+g_public_api_key  varchar2(200) := '...your mailgun public API key...';
+g_private_api_key varchar2(200) := '...your mailgun private API key...';
+g_my_domain       varchar2(200) := 'mydomain.com';
 ```
 
 > WARNING: Make sure to secure this code so that your Private API Key remains secret. For example, instead of inserting the key literally in the code, call a function that retrieves it from some kind of key store on your server. How you do this is up to you.
