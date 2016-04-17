@@ -4,9 +4,7 @@
 
 * **[Installation Instructions](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/Installation)**
 
-* **[Sample Code](https://github.com/jeffreykemp/mailgun-plsql-api/blob/master/test_mailgun.sql)**
-
-* **[API Reference](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/API-Reference)**
+* **[API Reference](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/API-Reference)** including sample code
 
 ### Useful Links ###
 
