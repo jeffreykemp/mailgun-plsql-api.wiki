@@ -22,12 +22,14 @@ Sends an email. To add any attachments, call the attach procedures before callin
 * **p_from_email** - (required) email address of sender
 * **p_reply_to** - (optional) email address for Reply To
 * **p_to_name** - (optional) name of recipient
-* **p_to_email** - (required) email address of recipient
-* **p_cc** - (optional) email address to CC (carbon copy) the email to
-* **p_bcc** - (optional) email address to BCC (blind carbon copy) the email to
+* **p_to_email** - (required) email address of recipient(s)
+* **p_cc** - (optional) email address(es) to CC (carbon copy) the email to
+* **p_bcc** - (optional) email address(es) to BCC (blind carbon copy) the email to
 * **p_subject** - (required) subject line
 * **p_message** - (required) message body - html allowed
 * **p_tag** - (optional) tag for this message (useful for topic-specific unsubscribe functionality)
+
+The recipient parameters (p_to_email, p_cc, p_bcc) can also accept lists of "name <email>", e.g. `Bob <bob@host.com>, Jane <jane@host.com>`. In this case, you would not set p_to_name.
 
 ## PROCEDURE attach ##
 
