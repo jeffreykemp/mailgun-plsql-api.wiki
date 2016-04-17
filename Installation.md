@@ -1,7 +1,7 @@
 ## PREREQUISITES ##
 
 * Oracle Database 11gR2 or later
-* Oracle Application Express 5.0 or later
+* Oracle Application Express 5.0 or later (just for the apex packages)
 
 *(some modification of the code may be required to run this on earlier versions, but it should be feasible)*
 
