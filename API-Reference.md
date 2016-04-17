@@ -148,6 +148,26 @@ Add a recipient to the "To" list. Call this BEFORE send_email. Parameters:
 * **p_id** - (optional) ID or other reference useful to your system
 * **p_send_by** - (optional) set to `'cc'` or `'bcc'` to override the send method (otherwise, call send_cc or send_bcc)
 
+**Samples**
+```
+begin
+  mailgun_pkg.send_to('Mr Recipient <recipient1@example.com>');
+
+  mailgun_pkg.send_to
+    (p_email      => 'bob.jones@example.com'
+    ,p_first_name => 'Bob'
+    ,p_last_name  => 'Jones'
+    ,p_id         => 'id123');
+
+  mailgun_pkg.send_to
+    (p_email   => 'jane.doe@example.com'
+    ,p_name    => 'Jane Doe'
+    ,p_send_by => 'cc');
+
+  mailgun_pkg.send_email(...);
+end;
+```
+
 ## PROCEDURE send_cc ##
 
 Add a recipient to the "CC" (Carbon Copy) list. Call this BEFORE send_email. Parameters:
@@ -157,6 +177,14 @@ Add a recipient to the "CC" (Carbon Copy) list. Call this BEFORE send_email. Par
 * **p_first_name** - (optional) First / given name
 * **p_last_name** - (optional) Last / surname
 * **p_id** - (optional) ID or other reference useful to your system
+
+**Sample**
+```
+begin
+  mailgun_pkg.send_cc('The Manager <manager@example.com>');
+  mailgun_pkg.send_email(...);
+end;
+```
 
 ## PROCEDURE send_bcc ##
 
@@ -168,6 +196,14 @@ Add a recipient to the "BCC" (Blind Carbon Copy) list. Call this BEFORE send_ema
 * **p_last_name** - (optional) Last / surname
 * **p_id** - (optional) ID or other reference useful to your system
 
+**Sample**
+```
+begin
+  mailgun_pkg.send_bcc('The Boss <ceo@example.com>');
+  mailgun_pkg.send_email(...);
+end;
+```
+
 ## PROCEDURE attach ##
 
 Call this BEFORE send_email to add an attachment or inline image. Multiple attachments may be added. If inline is true, you can include the image in the email message by:
@@ -175,24 +211,91 @@ Call this BEFORE send_email to add an attachment or inline image. Multiple attac
 <img src="cid:myfilename.jpg">
 ```
 
-* **p_file_content** - CLOB or BLOB data (overloaded)
-* **p_file_name** - File name
-* **p_content_type** - MIME content type, e.g. `image/png`
+* **p_file_content** - (required) CLOB or BLOB data (overloaded)
+* **p_file_name** - (required) File name
+* **p_content_type** - (required) MIME content type, e.g. `image/png`
 * **p_inline** - (optional, defaults to FALSE) - set to TRUE to send an inline image
+
+**Sample**
+```
+-- send an email with some attachments
+declare
+  clob_content clob;
+  blob_content blob;
+begin
+
+  -- generate a largish text file
+  dbms_lob.createtemporary(clob_content,false);
+  clob_content := lpad('x', 32767, 'x');
+  dbms_lob.writeappend(clob_content, 32767, lpad('y',32767,'y'));
+  dbms_lob.writeappend(clob_content, 3, 'EOF');
+  dbms_output.put_line('file size=' || dbms_lob.getlength(clob_content));
+
+  -- load a binary file
+  -- source: https://github.com/mortenbra/alexandria-plsql-utils/blob/master/ora/file_util_pkg.pkb
+  blob_content := alex.file_util_pkg.get_blob_from_file
+    (p_directory_name => 'MY_DIRECTORY'
+    ,p_file_name      => 'myimage.jpg');
+
+  mailgun_pkg.attach
+    (p_file_content => 'this is my file contents'
+    ,p_file_name    => 'myfilesmall.txt'
+    ,p_content_type => 'text/plain');
+
+  mailgun_pkg.attach
+    (p_file_content => clob_content
+    ,p_file_name    => 'myfilelarge.txt'
+    ,p_content_type => 'text/plain');
+
+  mailgun_pkg.attach
+    (p_file_content => blob_content
+    ,p_file_name    => 'myimage.jpg'
+    ,p_content_type => 'image/jpg'
+    ,p_inline       => true);
+
+  mailgun_pkg.send_email
+    (p_from_email => 'Mr Sender <sender@host.com>'
+    ,p_to_email   => 'Mrs Recipient <recipient@example.com>'
+    ,p_subject    => 'test subject ' || to_char(systimestamp,'DD/MM/YYYY HH24:MI:SS.FF')
+    ,p_message    => '<html><body><strong>Test Email Body</strong>'
+                  || '<p>'
+                  || 'There should be 2 attachments and an image below.'
+                  || '<p>'
+                  || '<img src="cid:myimage.jpg">'
+                  || '</body></html>'
+    );
+
+exception
+  when others then
+    mailgun_pkg.reset; -- clear any attachments from memory
+    raise;
+end;
+```
 
 ## PROCEDURE reset ##
 
 Call this to clear any recipients and attachments (note: send_email does this for you) e.g. if your proc raises an exception before it can send the email. No parameters.
+
+**Sample**
+```
+begin
+  mailgun_pkg. etc.
+exception
+  when others then
+    mailgun_pkg.reset;
+    raise;
+end;
+```
 
 ## Substitution Strings ##
 
 You can use the following constants to insert these substitution strings in your email subject or message. These are interpreted by Mailgun.
 
 ````
-mailgun_pkg.unsubscribe_link_all = '%unsubscribe_url%';
-mailgun_pkg.unsubscribe_link_tag = '%tag_unsubscribe_url%';
-mailgun_pkg.recipient_name       = '%recipient.name%';
-mailgun_pkg.recipient_first_name = '%recipient.first_name%';
-mailgun_pkg.recipient_last_name  = '%recipient.last_name%';
-mailgun_pkg.recipient_id         = '%recipient.id%';
+mailgun_pkg.unsubscribe_link_all = %unsubscribe_url%
+mailgun_pkg.unsubscribe_link_tag = %tag_unsubscribe_url%
+mailgun_pkg.recipient_name       = %recipient.name%
+mailgun_pkg.recipient_first_name = %recipient.first_name%
+mailgun_pkg.recipient_last_name  = %recipient.last_name%
+mailgun_pkg.recipient_id         = %recipient.id%
 ````
