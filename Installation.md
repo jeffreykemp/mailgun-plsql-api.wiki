@@ -91,7 +91,7 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
   end;
   /
 ```
-Using the above example, I would then update the package constant API Base URL:
+Using the above example, I would then update the package constant API Base URL (note that it's now http, not https):
 
 ```
 MAILGUN_API_URL constant varchar2(200) := 'http://api.mydomain.com/mailgun/v3/';
