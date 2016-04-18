@@ -18,7 +18,7 @@
     grant execute on apex_util to myschema;
     grant execute on apex_json to myschema;
     grant execute on utl_http to myschema;
-    grant execute on apex_debug_message to myschema;
+    grant execute on apex_debug to myschema;
     grant execute on dbms_output to myschema;
 ```
 
