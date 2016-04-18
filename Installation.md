@@ -31,8 +31,8 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
 
 ### Method 1: Oracle Wallet ###
 
-  1. Create Network ACL for https://api.mailgun.net (see example below)
-  2. Add the mailgun https certificate to your Oracle wallet
+  1. Create Network ACL for `https://api.mailgun.net` (see example below)
+  2. Add the mailgun https certificate to your Oracle wallet (for more help, refer: <https://oracle-base.com/articles/misc/utl_http-and-ssl>)
 
 **NETWORK ACL example (method 1)**
 
@@ -55,9 +55,8 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
   
 ### Method 2: Reverse Proxy ###
 
-  1. Set up a reverse proxy on your server to https://api.mailgun.net (see apache example below)
-  2. Create Network ACL for http://api.mydomain.com (see example below)
-  3. (optional) Edit the `g_api_url` value in the package body
+  1. Set up a reverse proxy on your server to `https://api.mailgun.net` (see apache example below)
+  2. Create Network ACL for `http://api.mydomain.com` (see example below)
 
 > Note: I've used api.mydomain.com in this example, but you could choose anything as long as you've set up the DNS to point to your server.
 
@@ -91,24 +90,10 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
   end;
   /
 ```
-Using the above example, I would then update the package constant API Base URL (note that it's now http, not https):
-```
-g_api_url varchar2(200) := 'http://api.mydomain.com/mailgun/v3/';
-```
-Alternatively, call `mailgun_pkg.init(p_api_url=>'http://api.mydomain.com/mailgun/v3/');` at the start of a session.
 
 ## STEP 4: Install the API ##
 
 Download the [latest release](https://github.com/jeffreykemp/mailgun-plsql-api/releases/latest).
-
-OPTIONAL: Edit **mailgun_pkg.pkb** (package body) to insert the following information from your Mailgun account:
-```
-g_public_api_key  varchar2(200) := '...your mailgun public API key...';
-g_private_api_key varchar2(200) := '...your mailgun private API key...';
-g_my_domain       varchar2(200) := 'mydomain.com';
-```
-
-> WARNING: Make sure to secure this code so that your Private API Key remains secret. For example, instead of inserting the key literally in the code, call a function that retrieves it from some kind of key store on your server. How you do this is up to you.
 
 Run the following scripts to create the package in your schema:
 
