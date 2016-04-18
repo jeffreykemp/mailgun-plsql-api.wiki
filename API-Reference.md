@@ -168,7 +168,22 @@ begin
     ,p_name    => 'Jane Doe'
     ,p_send_by => 'cc');
 
-  mailgun_pkg.send_email(...);
+  mailgun_pkg.send_email
+    (p_from_email => 'Mr Sender <sender@host.com>'
+    ,p_subject    => 'test subject'
+    ,p_message    => 'Hi %recipient.first_name%,'
+                  || '<p>'
+                  || 'This is the email body.'
+                  || '<p>'
+                  || 'This email was sent to %recipient.name%.'
+                  || '<br>'
+                  || 'Reference: %recipient.id%'
+                  || '<p><a href="%unsubscribe_url%">Unsubscribe</a>'
+    );
+exception
+  when others then
+    mailgun_pkg.reset; -- clear any recipients from memory
+    raise;
 end;
 ```
 
