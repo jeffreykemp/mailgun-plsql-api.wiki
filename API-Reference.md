@@ -1,11 +1,13 @@
 ## PROCEDURE init ##
 
-Initialise your mailgun settings (optional - the alternative is you can put the values directly in the package body). All parameters are optional.
+Initialise your mailgun settings. Parameters not included or passed `null` are left unchanged.
 
-* **p_public_api_key**
-* **p_private_api_key**
-* **p_my_domain**
-* **p_api_url**
+* **p_public_api_key** -- required for validating email addresses
+* **p_private_api_key** -- required for sending emails
+* **p_my_domain** -- required for sending emails
+* **p_api_url** - use this to change the endpoint (e.g. if you are using a reverse proxy)
+* **p_wallet_path** - required if default https endpoint is used
+* **p_wallet_password** - required if default https endpoint is used
 
 **Sample**: set up a session
 ```
@@ -14,6 +16,8 @@ begin
     (p_public_api_key  => '...your mailgun public API key...'
     ,p_private_api_key => '...your mailgun private API key...'
     ,p_my_domain       => 'mydomain.com'
+    ,p_wallet_path     => 'file:/oracle/wallets/test_wallet'
+    ,p_wallet_password => 'secret'
     );
 end;
 ```
@@ -91,7 +95,7 @@ Sends an email. To add any attachments, call the attach procedures before callin
 * **p_from_email** - (required) email address of sender
 * **p_reply_to** - (optional) email address for Reply To
 * **p_to_name** - (optional) name of recipient
-* **p_to_email** - (required if no recipients already added) email address of recipient(s)
+* **p_to_email** - (required if no recipients already added) email address of recipient(s); don't set this if you have set up recipients using the send_xx procedures
 * **p_cc** - (optional) email address(es) to CC (carbon copy) the email to
 * **p_bcc** - (optional) email address(es) to BCC (blind carbon copy) the email to
 * **p_subject** - (required) subject line
@@ -272,6 +276,18 @@ exception
 end;
 ```
 
+## FUNCTION last_response ##
+
+Returns the response text from the mailgun server for the most recent successful call (expected to be in json format)
+
+**Sample**
+```
+begin
+  mailgun_pkg.send_email(...);
+  dbms_output.put_line(mailgun_pkg.last_response);
+end;
+```
+
 ## PROCEDURE reset ##
 
 Call this to clear any recipients and attachments (note: send_email does this for you) e.g. if your proc raises an exception before it can send the email. No parameters.
@@ -287,6 +303,20 @@ exception
 end;
 ```
 
+## PROCEDURE verbose ##
+
+Set verbose option on/off; if set on, all data sent to/from mailgun server will be written to the debug log.
+
+Turn verbose mode on:
+```
+mailgun_pkg.verbose;
+```
+
+Turn verbose mode off:
+```
+mailgun_pkg.verbose(false);
+```
+
 ## Substitution Strings ##
 
 You can use the following constants to insert these substitution strings in your email subject or message. These are interpreted by Mailgun.
@@ -298,4 +328,5 @@ mailgun_pkg.recipient_name       = %recipient.name%
 mailgun_pkg.recipient_first_name = %recipient.first_name%
 mailgun_pkg.recipient_last_name  = %recipient.last_name%
 mailgun_pkg.recipient_id         = %recipient.id%
+mailgun_pkg.recipient_email      = %recipient.email%
 ````
