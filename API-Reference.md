@@ -1,5 +1,7 @@
 ## PROCEDURE init ##
 
+WARNING: **DEPRECATED** - this procedure will be removed in the next release.
+
 Initialise your mailgun settings. Parameters not included or passed `null` are left unchanged.
 
 * **p_public_api_key** -- required for validating email addresses
@@ -292,6 +294,8 @@ end;
 ```
 
 ## FUNCTION last_response ##
+
+WARNING: **DEPRECATED** - this function will be removed in the next release.
 
 Returns the response text from the mailgun server for the most recent successful call (expected to be in json format)
 
