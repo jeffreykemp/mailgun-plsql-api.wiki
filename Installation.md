@@ -96,15 +96,30 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
   /
 ```
 
-## STEP 4: Install the API ##
+## STEP 4: Download ##
 
 Download the [latest release](https://github.com/jeffreykemp/mailgun-plsql-api/releases/latest).
 
-**If your schema has an older version** of the mailgun API installed, uninstall it using:
+## STEP 5: Uninstall prior version (if applicable) ##
+
+If your schema has an older version of the mailgun API installed, uninstall it using:
 
 ```
 @uninstall.sql
 ```
+
+## STEP 6: Enter your mailgun parameters ##
+
+Edit the following constants in `mailgun_pkg.pkb`:
+
+* `p_public_api_key` - required for validating email addresses
+* `p_private_api_key` - required for sending emails
+* `p_my_domain` - required for sending emails
+* `p_api_url` - *if you are using a reverse proxy*, you will need to change this from the defaul
+* `p_wallet_path` - required if default https endpoint is used
+* `p_wallet_password` - required if default https endpoint is used
+
+## STEP 7: Install the API ##
 
 Run the following script to create the mailgun objects in your schema, the queue and scheduler job:
 
@@ -112,6 +127,6 @@ Run the following script to create the mailgun objects in your schema, the queue
 @install.sql
 ```
 
-## STEP 5: Test the API ##
+## STEP 8: Test the API ##
 
 You may adapt and use the supplied [test script](https://github.com/jeffreykemp/mailgun-plsql-api/blob/master/test_mailgun.sql) if you wish.
