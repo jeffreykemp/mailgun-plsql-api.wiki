@@ -100,6 +100,12 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
 
 Download the [latest release](https://github.com/jeffreykemp/mailgun-plsql-api/releases/latest).
 
+**If your schema has an older version** of the mailgun API installed, uninstall it using:
+
+```
+@uninstall.sql
+```
+
 Run the following script to create the mailgun objects in your schema, the queue and scheduler job:
 
 ```
