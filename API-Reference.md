@@ -264,6 +264,8 @@ begin
                   || '</body></html>'
     );
 
+  commit;
+
 exception
   when others then
     mailgun_pkg.reset; -- clear any attachments from memory
