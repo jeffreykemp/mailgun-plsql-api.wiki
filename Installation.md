@@ -14,12 +14,17 @@
   You can install the API in any schema that has the following grants:
 
 ```
+    grant create job to myschema;
     grant create procedure to myschema;
-    grant execute on apex_util to myschema;
-    grant execute on apex_json to myschema;
-    grant execute on utl_http to myschema;
     grant execute on apex_debug to myschema;
+    grant execute on apex_json to myschema;
+    grant execute on apex_util to myschema;
+    grant execute on dbms_aq to myschema;
+    grant execute on dbms_aqadm to myschema;
     grant execute on dbms_output to myschema;
+    grant execute on dbms_scheduler to myschema;
+    grant execute on dbms_utility to myschema;
+    grant execute on utl_http to myschema;
 ```
 
 ## STEP 3: Set up https connectivity to Mailgun server ##
@@ -95,11 +100,10 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
 
 Download the [latest release](https://github.com/jeffreykemp/mailgun-plsql-api/releases/latest).
 
-Run the following scripts to create the package in your schema:
+Run the following script to create the mailgun objects in your schema, the queue and scheduler job:
 
 ```
-@mailgun_pkg.pks
-@mailgun_pkg.pkb
+@install.sql
 ```
 
 ## STEP 5: Test the API ##
