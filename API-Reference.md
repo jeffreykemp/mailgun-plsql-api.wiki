@@ -1,41 +1,3 @@
-## PROCEDURE init ##
-
-WARNING: **DEPRECATED** - this procedure will be removed in the next release.
-
-Initialise your mailgun settings. Parameters not included or passed `null` are left unchanged.
-
-* **p_public_api_key** -- required for validating email addresses
-* **p_private_api_key** -- required for sending emails
-* **p_my_domain** -- required for sending emails
-* **p_api_url** - use this to change the endpoint (e.g. if you are using a reverse proxy)
-* **p_wallet_path** - required if default https endpoint is used
-* **p_wallet_password** - required if default https endpoint is used
-
-**Sample**: set up a session
-```
-begin
-  mailgun_pkg.init
-    (p_public_api_key  => '...your mailgun public API key...'
-    ,p_private_api_key => '...your mailgun private API key...'
-    ,p_my_domain       => 'mydomain.com'
-    ,p_wallet_path     => 'file:/oracle/wallets/test_wallet'
-    ,p_wallet_password => 'secret'
-    );
-end;
-```
-
-**Sample**: set up a session (reverse proxy)
-```
-begin
-  mailgun_pkg.init
-    (p_public_api_key  => '...your mailgun public API key...'
-    ,p_private_api_key => '...your mailgun private API key...'
-    ,p_my_domain       => 'mydomain.com'
-    ,p_api_url         => 'http://api.mydomain.com/mailgun/v3/'
-    );
-end;
-```
-
 ## FUNCTION email_is_valid ##
 
 Validate an email address (function wrapper). Parameters are:
@@ -93,16 +55,18 @@ end;
 
 Sends an email. To add any attachments, call the attach procedures before calling this. Parameters are:
 
-* **p_from_name** - (optional) name of sender
+* **p_from_name** - name of sender
 * **p_from_email** - (required) email address of sender
-* **p_reply_to** - (optional) email address for Reply To
-* **p_to_name** - (optional) name of recipient
+* **p_reply_to** - email address for Reply To
+* **p_to_name** - name of recipient
 * **p_to_email** - (required if no recipients already added) email address of recipient(s); don't set this if you have set up recipients using the send_xx procedures
-* **p_cc** - (optional) email address(es) to CC (carbon copy) the email to
-* **p_bcc** - (optional) email address(es) to BCC (blind carbon copy) the email to
+* **p_cc** - email address(es) to CC (carbon copy) the email to
+* **p_bcc** - email address(es) to BCC (blind carbon copy) the email to
 * **p_subject** - (required) subject line
 * **p_message** - (required) message body - html allowed
-* **p_tag** - (optional) tag for this message (useful for topic-specific unsubscribe functionality)
+* **p_tag** - tag for this message (useful for topic-specific unsubscribe functionality)
+* **p_mail_headers** - json structure of tag/value pairs (see example below)
+* **p_priority** - priority for the queue; lower numbers are pulled from the queue first. Default is 3.
 
 The recipient parameters (p_to_email, p_cc, p_bcc) can also accept lists of "name <email>", e.g. `Bob <bob@host.com>, Jane <jane@host.com>`. In this case, you would not set p_to_name.
 
@@ -114,9 +78,10 @@ begin
   mailgun_pkg.send_email
     (p_from_email => 'Mr Sender <sender@example.com>'
     ,p_to_email   => 'Ms Recipient <recipient@example.com>'
-    ,p_subject    => 'test subject ' || to_char(systimestamp,'DD/MM/YYYY HH24:MI:SS.FF')
+    ,p_subject    => 'Test Subject'
     ,p_message    => 'Test Email Body'
     );
+  commit;
 end;
 ```
 
@@ -131,13 +96,22 @@ begin
     ,p_to_email   => 'recipient@example.com'
     ,p_cc         => 'Mrs CC <cc@example.com>'
     ,p_bcc        => 'Ms BCC <bcc@example.com>'
-    ,p_subject    => 'test subject ' || to_char(systimestamp,'DD/MM/YYYY HH24:MI:SS.FF')
+    ,p_subject    => 'Test Subject'
     ,p_message    => '<html><body><strong>Test Email Body</strong>'
                   || '<p>'
                   || '<a href="' || mailgun_pkg.unsubscribe_link_tag || '">Unsubscribe</a>'
                   || '</body></html>'
     ,p_tag        => 'testtag2'
+    ,p_mail_headers => '{ "Importance" : "high"' -- high/normal/low
+                    || ', "Priority" : "urgent"' -- normal/urgent/non-urgent
+                    || ', "Sensitivity" : "confidential"' -- personal/private/confidential
+                    || ', "Expires" : "' || to_char(systimestamp + interval '7' day
+                                                   ,'Dy, dd Mon yyyy hh24:mi:ss tzh:tzm')
+                                         || '"' -- expiry date/time
+                    || '}'
+    ,p_priority     => 1
     );
+  commit;
 end;
 ```
 
@@ -182,6 +156,9 @@ begin
                   || 'Reference: %recipient.id%'
                   || '<p><a href="%unsubscribe_url%">Unsubscribe</a>'
     );
+
+  commit;
+
 exception
   when others then
     mailgun_pkg.reset; -- clear any recipients from memory
@@ -222,6 +199,7 @@ Add a recipient to the "BCC" (Blind Carbon Copy) list. Call this BEFORE send_ema
 begin
   mailgun_pkg.send_bcc('The Boss <ceo@example.com>');
   mailgun_pkg.send_email(...);
+  commit;
 end;
 ```
 
@@ -293,20 +271,6 @@ exception
 end;
 ```
 
-## FUNCTION last_response ##
-
-WARNING: **DEPRECATED** - this function will be removed in the next release.
-
-Returns the response text from the mailgun server for the most recent successful call (expected to be in json format)
-
-**Sample**
-```
-begin
-  mailgun_pkg.send_email(...);
-  dbms_output.put_line(mailgun_pkg.last_response);
-end;
-```
-
 ## PROCEDURE reset ##
 
 Call this to clear any recipients and attachments (note: send_email does this for you) e.g. if your proc raises an exception before it can send the email. No parameters.
@@ -320,6 +284,59 @@ exception
     mailgun_pkg.reset;
     raise;
 end;
+```
+
+## PROCEDURE create_queue ##
+
+Create the queue and related queue table for asynchronous emails. The queue is a required component for the API.
+
+```
+exec mailgun_pkg.create_queue;
+```
+
+## PROCEDURE drop_queue ##
+
+Drop the queue and related queue table.
+
+```
+exec mailgun_pkg.drop_queue;
+```
+
+## PROCEDURE purge_queue ##
+
+Purge any expired (failed) emails stuck in the queue.
+
+```
+exec mailgun_pkg.purge_queue;
+```
+
+## PROCEDURE push_queue ##
+
+Send all emails in the queue.
+
+```
+exec mailgun_pkg.push_queue;
+```
+
+## PROCEDURE create_job ##
+
+Create a scheduler job to periodically call `push_queue`. The default frequency is every 5 minutes but you can override this by setting the `p_repeat_interval` parameter.
+
+If you don't create a job to periodically call `push_queue`, you must call it in your code every time you send an email.
+
+```
+begin
+  mailgun_pkg.create_job
+    (p_repeat_interval => 'FREQ=MINUTELY;INTERVAL=10;');
+end;
+```
+
+## PROCEDURE drop_job ##
+
+Drop the scheduler job which calls push_queue.
+
+```
+exec mailgun_pkg.drop_job;
 ```
 
 ## PROCEDURE verbose ##
