@@ -106,7 +106,7 @@ begin
                     || ', "Priority" : "urgent"' -- normal/urgent/non-urgent
                     || ', "Sensitivity" : "confidential"' -- personal/private/confidential
                     || ', "Expires" : "' || to_char(systimestamp + interval '7' day
-                                                   ,'Dy, dd Mon yyyy hh24:mi:ss tzh:tzm')
+                                                   ,mailgun_pkg.datetime_format)
                                          || '"' -- expiry date/time
                     || '}'
     ,p_priority     => 1
