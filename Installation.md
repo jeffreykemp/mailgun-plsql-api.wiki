@@ -112,18 +112,18 @@ If your schema has an older version of the mailgun API installed, uninstall it u
 
 Edit the following constants in `mailgun_pkg.pkb`:
 
-* `p_public_api_key` - required for validating email addresses
-* `p_private_api_key` - required for sending emails
-* `p_my_domain` - required for sending emails
+* `g_public_api_key` - required for validating email addresses
+* `g_private_api_key` - required for sending emails
+* `g_my_domain` - required for sending emails
 
 **If you are using Method 1 (Oracle Wallet)**, edit the following:
 
-* `p_wallet_path` - your wallet path
-* `p_wallet_password` - your wallet password
+* `g_wallet_path` - your wallet path
+* `g_wallet_password` - your wallet password
 
 **If you are using Method 2 (Reverse Proxy)**, edit the following:
 
-* `p_api_url` - change from the default to point to your API url, e.g.
+* `g_api_url` - change from the default to point to your API url, e.g.
 
         g_api_url varchar2(200) := 'http://api.mydomain.com/mailgun/v3/';
 
