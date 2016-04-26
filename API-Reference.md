@@ -122,11 +122,11 @@ Refer to the send_xx and attach procedures (below) for more samples.
 Add a recipient to the "To" list. Call this BEFORE send_email. Parameters:
 
 * **p_email** - (required) email address or email spec (e.g. `Bob Jones <bob.jones@example.com>`)
-* **p_name** - (optional) Full name of recipient
-* **p_first_name** - (optional) First / given name
-* **p_last_name** - (optional) Last / surname
-* **p_id** - (optional) ID or other reference useful to your system
-* **p_send_by** - (optional) set to `'cc'` or `'bcc'` to override the send method (otherwise, call send_cc or send_bcc)
+* **p_name** - Full name of recipient (if not set, it will use First + Last name if provided)
+* **p_first_name** - First / given name
+* **p_last_name** - Last / surname
+* **p_id** - ID or any other reference useful to your system
+* **p_send_by** - (default is "to") set to `'cc'` or `'bcc'` to override the send method (otherwise, call send_cc or send_bcc)
 
 **Samples**
 ```
@@ -171,10 +171,10 @@ end;
 Add a recipient to the "CC" (Carbon Copy) list. Call this BEFORE send_email. Parameters:
 
 * **p_email** - (required) email address or email spec (e.g. `Bob Jones <bob.jones@example.com>`)
-* **p_name** - (optional) Full name of recipient
-* **p_first_name** - (optional) First / given name
-* **p_last_name** - (optional) Last / surname
-* **p_id** - (optional) ID or other reference useful to your system
+* **p_name** - Full name of recipient (if not set, it will use First + Last name if provided)
+* **p_first_name** - First / given name
+* **p_last_name** - Last / surname
+* **p_id** - ID or any other reference useful to your system
 
 **Sample**
 ```
@@ -189,10 +189,10 @@ end;
 Add a recipient to the "BCC" (Blind Carbon Copy) list. Call this BEFORE send_email. Parameters:
 
 * **p_email** - (required) email address or email spec (e.g. `Bob Jones <bob.jones@example.com>`)
-* **p_name** - (optional) Full name of recipient
-* **p_first_name** - (optional) First / given name
-* **p_last_name** - (optional) Last / surname
-* **p_id** - (optional) ID or other reference useful to your system
+* **p_name** - Full name of recipient (if not set, it will use First + Last name if provided)
+* **p_first_name** - First / given name
+* **p_last_name** - Last / surname
+* **p_id** - ID or any other reference useful to your system
 
 **Sample**
 ```
@@ -213,7 +213,7 @@ Call this BEFORE send_email to add an attachment or inline image. Multiple attac
 * **p_file_content** - (required) CLOB or BLOB data (overloaded)
 * **p_file_name** - (required) File name
 * **p_content_type** - (required) MIME content type, e.g. `image/png`
-* **p_inline** - (optional, defaults to FALSE) - set to TRUE to send an inline image
+* **p_inline** - (default is FALSE) - set to TRUE to send an inline image
 
 **Sample**
 ```
@@ -322,9 +322,11 @@ exec mailgun_pkg.push_queue;
 
 ## PROCEDURE create_job ##
 
-Create a scheduler job to periodically call `push_queue`. The default frequency is every 5 minutes but you can override this by setting the `p_repeat_interval` parameter.
+Create a scheduler job to periodically call `push_queue`. It takes one parameter:
 
-If you don't create a job to periodically call `push_queue`, you must call it in your code every time you send an email.
+* **p_repeat_interval** - Override the default frequency for the job. The default frequency is every 5 minutes.
+
+Note: if you don't create a job to periodically call `push_queue`, you must call it in your code every time you send an email.
 
 ```
 begin
