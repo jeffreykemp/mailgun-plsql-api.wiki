@@ -123,9 +123,9 @@ Edit the following constants in `mailgun_pkg.pkb`:
 
 **If you are using Method 2 (Reverse Proxy)**, edit the following:
 
-* `g_api_url` - change from the default to point to your API url, e.g.
+* `g_api_url` - change from the default to point to your API url, and use http:, e.g.
 
-        g_api_url varchar2(200) := 'http://api.mydomain.com/mailgun/v3/';
+        g_api_url constant varchar2(200) := 'http://api.mydomain.com/mailgun/v3/';
 
 ## STEP 7: Install the API ##
 
