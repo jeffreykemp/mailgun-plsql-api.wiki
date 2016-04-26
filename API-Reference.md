@@ -8,7 +8,6 @@ Returns true if address appears to be valid.
 
 **Requires**: Mailgun Public API Key, Mailgun API URL
 
-**Sample**: expected output: "email is valid"
 ```
 begin
   if mailgun_pkg.email_is_valid('chunkylover53@aol.com') then
@@ -17,6 +16,10 @@ begin
     dbms_output.put_line('email is invalid');
   end if;
 end;
+```
+Expected output:
+```
+email is valid
 ```
 
 ## PROCEDURE validate_email ##
@@ -29,8 +32,6 @@ Validate an email address (procedure version). Parameters are:
 
 **Requires**: Mailgun Public API Key, Mailgun API URL
 
-**Sample**: determine whether an email address is valid; get suggestion if available
-Expected output: email is invalid; suggested "chunkylover53@aol.com"
 ```
 declare
   is_valid   boolean;
@@ -49,6 +50,11 @@ begin
     dbms_output.put_line('suggested: ' || suggestion);
   end if;
 end;
+```
+Expected output:
+```
+email is invalid
+suggested: chunkylover53@aol.com
 ```
 
 ## PROCEDURE send_email ##
@@ -72,7 +78,7 @@ The recipient parameters (p_to_email, p_cc, p_bcc) can also accept lists of "nam
 
 **Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
 
-**Sample**: send a simple email
+Send a simple email:
 ```
 begin
   mailgun_pkg.send_email
@@ -85,7 +91,7 @@ begin
 end;
 ```
 
-**Sample**: send an email using all the options, including adding an unsubscribe link
+Send an email using all the options, including adding an unsubscribe link:
 ```
 begin
   mailgun_pkg.send_email
@@ -128,7 +134,6 @@ Add a recipient to the "To" list. Call this BEFORE send_email. Parameters:
 * **p_id** - ID or any other reference useful to your system
 * **p_send_by** - (default is "to") set to `'cc'` or `'bcc'` to override the send method (otherwise, call send_cc or send_bcc)
 
-**Samples**
 ```
 begin
   mailgun_pkg.send_to('Mr Recipient <recipient1@example.com>');
@@ -176,7 +181,6 @@ Add a recipient to the "CC" (Carbon Copy) list. Call this BEFORE send_email. Par
 * **p_last_name** - Last / surname
 * **p_id** - ID or any other reference useful to your system
 
-**Sample**
 ```
 begin
   mailgun_pkg.send_cc('The Manager <manager@example.com>');
@@ -194,7 +198,6 @@ Add a recipient to the "BCC" (Blind Carbon Copy) list. Call this BEFORE send_ema
 * **p_last_name** - Last / surname
 * **p_id** - ID or any other reference useful to your system
 
-**Sample**
 ```
 begin
   mailgun_pkg.send_bcc('The Boss <ceo@example.com>');
@@ -215,7 +218,6 @@ Call this BEFORE send_email to add an attachment or inline image. Multiple attac
 * **p_content_type** - (required) MIME content type, e.g. `image/png`
 * **p_inline** - (default is FALSE) - set to TRUE to send an inline image
 
-**Sample**
 ```
 -- send an email with some attachments
 declare
@@ -277,10 +279,9 @@ end;
 
 Call this to clear any recipients and attachments (note: send_email does this for you) e.g. if your proc raises an exception before it can send the email. No parameters.
 
-**Sample**
 ```
 begin
-  mailgun_pkg. etc.
+  ...mailgun_pkg. etc...
 exception
   when others then
     mailgun_pkg.reset;
@@ -357,11 +358,11 @@ Turn verbose mode off:
 mailgun_pkg.verbose(false);
 ```
 
-## Substitution Strings ##
+## Constants ##
 
 You can use the following constants to insert these substitution strings in your email subject or message. These are interpreted by Mailgun.
 
-````
+```
 mailgun_pkg.unsubscribe_link_all = %unsubscribe_url%
 mailgun_pkg.unsubscribe_link_tag = %tag_unsubscribe_url%
 mailgun_pkg.recipient_name       = %recipient.name%
@@ -369,4 +370,10 @@ mailgun_pkg.recipient_first_name = %recipient.first_name%
 mailgun_pkg.recipient_last_name  = %recipient.last_name%
 mailgun_pkg.recipient_id         = %recipient.id%
 mailgun_pkg.recipient_email      = %recipient.email%
-````
+```
+
+You can use the following constant when sending a date as a formatted string to be interpreted by mailgun's API:
+
+```
+mailgun_pkg.datetime_format      = Dy, dd Mon yyyy hh24:mi:ss tzh:tzm
+```
