@@ -115,9 +115,17 @@ Edit the following constants in `mailgun_pkg.pkb`:
 * `p_public_api_key` - required for validating email addresses
 * `p_private_api_key` - required for sending emails
 * `p_my_domain` - required for sending emails
-* `p_api_url` - *if you are using a reverse proxy*, you will need to change this from the defaul
-* `p_wallet_path` - required if default https endpoint is used
-* `p_wallet_password` - required if default https endpoint is used
+
+**If you are using Method 1 (Oracle Wallet)**, edit the following:
+
+* `p_wallet_path` - your wallet path
+* `p_wallet_password` - your wallet password
+
+**If you are using Method 2 (Reverse Proxy)**, edit the following:
+
+* `p_api_url` - change from the default to point to your API url, e.g.
+
+        g_api_url varchar2(200) := 'http://api.mydomain.com/mailgun/v3/';
 
 ## STEP 7: Install the API ##
 
