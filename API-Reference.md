@@ -59,7 +59,11 @@ suggested: chunkylover53@aol.com
 
 ## PROCEDURE send_email ##
 
-Sends an email. To add any attachments, call the attach procedures before calling this. Parameters are:
+Sends an email. To add any attachments, call the attach procedures before calling this. To add multiple recipients, call the send_to/send_cc/send_bcc procedures before calling it. Does not commit - for the email to be sent your program must issue a COMMIT. If your program issues a ROLLBACK instead, the email will not be sent.
+
+To send an email immediately ("synchronously"), call `mailgun_pkg.push_queue` immediately after (push_queue does commit first).
+
+Parameters are:
 
 * **p_from_name** - name of sender
 * **p_from_email** - (required) email address of sender
@@ -307,7 +311,9 @@ exec mailgun_pkg.drop_queue;
 
 ## PROCEDURE purge_queue ##
 
-Purge any expired (failed) emails stuck in the queue.
+Purge any expired (failed) emails stuck in the queue. This first issues a COMMIT in the current session, then pulls any emails from the queue in order of priority, enqueue time, and calls the Mailgun API for each.
+
+If the call to Mailgun fails on any particular email, it will stop further processing (emails sent up to that point will be successful). The failed email will be delayed in the queue for at least 10 seconds, and retried a maximum of 60 times before being dumped in the exception queue.
 
 ```
 exec mailgun_pkg.purge_queue;
