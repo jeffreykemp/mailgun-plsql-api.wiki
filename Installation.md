@@ -60,6 +60,8 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
   
 ### Method 2: Reverse Proxy ###
 
+Uses the method described here: http://blog.rhjmartens.nl/2015/07/making-https-webservice-requests-from.html
+
   1. Set up a reverse proxy on your server to `https://api.mailgun.net` (see apache example below)
   2. Create Network ACL for `http://api.mydomain.com` (see example below)
 
