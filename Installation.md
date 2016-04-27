@@ -37,7 +37,7 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
 ### Method 1: Oracle Wallet ###
 
   1. Create Network ACL for `https://api.mailgun.net` (see example below)
-  2. Add the mailgun https certificate to your Oracle wallet (for more help, refer: <https://oracle-base.com/articles/misc/utl_http-and-ssl>)
+  2. Add the mailgun https certificate to your Oracle wallet (for more help, refer to [this article](https://oracle-base.com/articles/misc/utl_http-and-ssl))
 
 **NETWORK ACL example (method 1)**
 
@@ -60,7 +60,7 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
   
 ### Method 2: Reverse Proxy ###
 
-Uses the method described here: http://blog.rhjmartens.nl/2015/07/making-https-webservice-requests-from.html
+> Uses the method [described here](http://blog.rhjmartens.nl/2015/07/making-https-webservice-requests-from.html)
 
   1. Set up a reverse proxy on your server to `https://api.mailgun.net` (see apache example below)
   2. Create Network ACL for `http://api.mydomain.com` (see example below)
@@ -100,7 +100,7 @@ Uses the method described here: http://blog.rhjmartens.nl/2015/07/making-https-w
 
 ## STEP 4: Download ##
 
-Download the [latest release](https://github.com/jeffreykemp/mailgun-plsql-api/releases/latest).
+Download the [latest release](/jeffreykemp/mailgun-plsql-api/releases/latest).
 
 ## STEP 5: Uninstall prior version (if applicable) ##
 
@@ -141,4 +141,4 @@ Run the following script to create the mailgun objects in your schema, the queue
 
 ## STEP 8: Test the API ##
 
-You may adapt and use the supplied [test script](https://github.com/jeffreykemp/mailgun-plsql-api/blob/master/test_mailgun.sql) if you wish.
+You may adapt and use the supplied [test script](/jeffreykemp/mailgun-plsql-api/blob/master/test_mailgun.sql) if you wish.
