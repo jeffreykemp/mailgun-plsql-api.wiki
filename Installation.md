@@ -25,6 +25,7 @@
     grant execute on dbms_utility to myschema;
     grant execute on utl_http to myschema;
 ```
+To run these grants you can use [this script](/jeffreykemp/mailgun-plsql-api/blob/master/grants.sql) if you wish.
 
 The package also uses the following Apex packages, which are usually granted to public already anyway: `apex_debug`, `apex_json`, and `apex_util`.
 
