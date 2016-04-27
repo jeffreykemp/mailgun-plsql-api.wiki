@@ -137,6 +137,8 @@ Run the following script to create the mailgun objects in your schema, the queue
 @install.sql
 ```
 
+> *Note:* if you get compilation errors like "`PLS-00322: declaration of a constant 'x' must contain an initialization assignment`", it's probably because you forgot to edit the package body as per step 6 above.
+
 ## STEP 8: Test the API ##
 
 You may adapt and use the supplied [test script](https://github.com/jeffreykemp/mailgun-plsql-api/blob/master/test_mailgun.sql) if you wish.
