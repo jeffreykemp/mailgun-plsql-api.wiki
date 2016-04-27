@@ -16,9 +16,8 @@
 ```
     grant create job to myschema;
     grant create procedure to myschema;
-    grant execute on apex_debug to myschema;
-    grant execute on apex_json to myschema;
-    grant execute on apex_util to myschema;
+    grant create type to myschema;
+
     grant execute on dbms_aq to myschema;
     grant execute on dbms_aqadm to myschema;
     grant execute on dbms_output to myschema;
@@ -26,6 +25,8 @@
     grant execute on dbms_utility to myschema;
     grant execute on utl_http to myschema;
 ```
+
+The package also uses the following Apex packages, which are usually granted to public already anyway: `apex_debug`, `apex_json`, and `apex_util`.
 
 ## STEP 3: Set up https connectivity to Mailgun server ##
 
