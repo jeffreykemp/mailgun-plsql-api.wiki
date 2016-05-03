@@ -78,7 +78,7 @@ Parameters are:
 * **p_mail_headers** - json structure of tag/value pairs (see example below)
 * **p_priority** - priority for the queue; lower numbers are pulled from the queue first. Default is 3.
 
-The recipient parameters (p_to_email, p_cc, p_bcc) can also accept lists of "name <email>", e.g. `Bob <bob@host.com>, Jane <jane@host.com>`. In this case, you would not set p_to_name.
+The recipient parameters (p_to_email, p_cc, p_bcc) can also accept comma-delimited lists of `name <email>`, e.g. `Bob <bob@host.com>, Jane <jane@host.com>`. In this case, you would not set p_to_name.
 
 **Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
 
@@ -311,9 +311,7 @@ exec mailgun_pkg.drop_queue;
 
 ## PROCEDURE purge_queue ##
 
-Purge any expired (failed) emails stuck in the queue. This first issues a COMMIT in the current session, then pulls any emails from the queue in order of priority, enqueue time, and calls the Mailgun API for each.
-
-If the call to Mailgun fails on any particular email, it will stop further processing (emails sent up to that point will be successful). The failed email will be delayed in the queue for at least 10 seconds, and retried a maximum of 60 times before being dumped in the exception queue.
+Purge any expired (failed) emails stuck in the queue.
 
 ```
 exec mailgun_pkg.purge_queue;
@@ -321,7 +319,9 @@ exec mailgun_pkg.purge_queue;
 
 ## PROCEDURE push_queue ##
 
-Send all emails in the queue.
+Send all emails in the queue. This first issues a COMMIT in the current session, then pulls any emails from the queue in order of priority, enqueue time, and calls the Mailgun API for each.
+
+If the call to Mailgun fails on any particular email, it will stop further processing (emails sent up to that point will be successful). The failed email will be delayed in the queue for at least 10 seconds, and retried a maximum of 60 times before being dumped in the exception queue.
 
 ```
 exec mailgun_pkg.push_queue;
