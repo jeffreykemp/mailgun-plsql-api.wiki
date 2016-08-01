@@ -91,6 +91,7 @@ begin
     ,p_subject    => 'Test Subject'
     ,p_message    => 'Test Email Body'
     );
+  mailgun_pkg.push_queue;
   commit;
 end;
 ```
@@ -121,6 +122,7 @@ begin
                     || '}'
     ,p_priority     => 1
     );
+  mailgun_pkg.push_queue;
   commit;
 end;
 ```
@@ -166,6 +168,8 @@ begin
                   || '<p><a href="%unsubscribe_url%">Unsubscribe</a>'
     );
 
+  mailgun_pkg.push_queue;
+
   commit;
 
 exception
@@ -206,6 +210,7 @@ Add a recipient to the "BCC" (Blind Carbon Copy) list. Call this BEFORE send_ema
 begin
   mailgun_pkg.send_bcc('The Boss <ceo@example.com>');
   mailgun_pkg.send_email(...);
+  mailgun_pkg.push_queue;
   commit;
 end;
 ```
@@ -270,6 +275,8 @@ begin
                   || '</body></html>'
     );
 
+  mailgun_pkg.push_queue;
+
   commit;
 
 exception
@@ -295,7 +302,10 @@ end;
 
 ## PROCEDURE create_queue ##
 
-Create the queue and related queue table for asynchronous emails. The queue is a required component for the API.
+Create the queue and related queue table for asynchronous emails. The queue is a required component for the API. The procedure has the following optional parameters:
+
+* **p_max_retries** - (default is 10) allow this many failures before giving up on a message
+* **p_retry_delay** - (default is 10) wait this many seconds before trying a failed message again
 
 ```
 exec mailgun_pkg.create_queue;
@@ -311,7 +321,9 @@ exec mailgun_pkg.drop_queue;
 
 ## PROCEDURE purge_queue ##
 
-Purge any expired (failed) emails stuck in the queue.
+Purge any expired (failed) emails stuck in the queue. It takes the following optional parameter:
+
+* **p_msg_state** (default is EXPIRED) - msg_state to purge; NULL means ALL messages in the queue get dropped
 
 ```
 exec mailgun_pkg.purge_queue;
@@ -319,12 +331,25 @@ exec mailgun_pkg.purge_queue;
 
 ## PROCEDURE push_queue ##
 
-Send all emails in the queue. This first issues a COMMIT in the current session, then pulls any emails from the queue in order of priority, enqueue time, and calls the Mailgun API for each.
+Send all emails in the queue. This can be done synchronously or asynchronously. This pulls any emails from the queue in order of priority, enqueue time, and calls the Mailgun API for each.
 
 If the call to Mailgun fails on any particular email, it will stop further processing (emails sent up to that point will be successful). The failed email will be delayed in the queue for at least 10 seconds, and retried a maximum of 60 times before being dumped in the exception queue.
 
+* **p_asynchronous** (default is TRUE)
+
+If TRUE (i.e. asynchronous), no COMMIT is issued and the queue will be processed in a separate session (via DBMS_JOB) after the session has issued a COMMIT. If the session issues a ROLLBACK, the queue will not be processed. This is the recommended setting for calling push_queue from an application process.
+
+If FALSE (i.e. synchronous), the session will be COMMITted first and the queue processed in the calling session. The calling process will wait until the queue has been processed. This is the recommended setting for calling push_queue from a job set up expressly for this purpose.
+
 ```
-exec mailgun_pkg.push_queue;
+exec mailgun_pkg.push_queue(p_asynchronous => false);
+```
+
+```
+begin
+  mailgun_pkg.send(...);
+  mailgun_pkg.push_queue;
+end;
 ```
 
 ## PROCEDURE create_job ##
