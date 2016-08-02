@@ -300,7 +300,7 @@ exception
 end;
 ```
 
-## PROCEDURE create_queue ##
+## PROCEDURE create_queue ## *NOTE: Updated for Release 0.5*
 
 Create the queue and related queue table for asynchronous emails. The queue is a required component for the API. The procedure has the following optional parameters:
 
@@ -319,7 +319,7 @@ Drop the queue and related queue table.
 exec mailgun_pkg.drop_queue;
 ```
 
-## PROCEDURE purge_queue ##
+## PROCEDURE purge_queue ## *NOTE: Updated for Release 0.5*
 
 Purge any expired (failed) emails stuck in the queue. It takes the following optional parameter:
 
@@ -329,7 +329,9 @@ Purge any expired (failed) emails stuck in the queue. It takes the following opt
 exec mailgun_pkg.purge_queue;
 ```
 
-## PROCEDURE push_queue ##
+## PROCEDURE push_queue ## *NOTE: Updated for Release 0.5*
+
+*Warning: on Release 0.4 or earlier, this procedure only supports synchronous mode.*
 
 Send all emails in the queue. This can be done synchronously or asynchronously. This pulls any emails from the queue in order of priority, enqueue time, and calls the Mailgun API for each.
 
