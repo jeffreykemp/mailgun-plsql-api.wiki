@@ -91,8 +91,6 @@ begin
     ,p_subject    => 'Test Subject'
     ,p_message    => 'Test Email Body'
     );
-  mailgun_pkg.push_queue;
-  commit;
 end;
 ```
 
@@ -122,8 +120,6 @@ begin
                     || '}'
     ,p_priority     => 1
     );
-  mailgun_pkg.push_queue;
-  commit;
 end;
 ```
 
@@ -168,7 +164,7 @@ begin
                   || '<p><a href="%unsubscribe_url%">Unsubscribe</a>'
     );
 
-  mailgun_pkg.push_queue;
+  --mailgun_pkg.push_queue; --Release 0.5 only
 
   commit;
 
@@ -210,8 +206,6 @@ Add a recipient to the "BCC" (Blind Carbon Copy) list. Call this BEFORE send_ema
 begin
   mailgun_pkg.send_bcc('The Boss <ceo@example.com>');
   mailgun_pkg.send_email(...);
-  mailgun_pkg.push_queue;
-  commit;
 end;
 ```
 
@@ -275,7 +269,7 @@ begin
                   || '</body></html>'
     );
 
-  mailgun_pkg.push_queue;
+  --mailgun_pkg.push_queue; --Release 0.5
 
   commit;
 
@@ -300,7 +294,9 @@ exception
 end;
 ```
 
-## PROCEDURE create_queue ## *NOTE: Updated for Release 0.5*
+## PROCEDURE create_queue ##
+
+*NOTE: Updated for Release 0.5; earlier versions do not have parameters*
 
 Create the queue and related queue table for asynchronous emails. The queue is a required component for the API. The procedure has the following optional parameters:
 
@@ -319,7 +315,9 @@ Drop the queue and related queue table.
 exec mailgun_pkg.drop_queue;
 ```
 
-## PROCEDURE purge_queue ## *NOTE: Updated for Release 0.5*
+## PROCEDURE purge_queue ##
+
+*NOTE: Updated for Release 0.5; earlier versions do not have the parameter*
 
 Purge any expired (failed) emails stuck in the queue. It takes the following optional parameter:
 
@@ -329,9 +327,9 @@ Purge any expired (failed) emails stuck in the queue. It takes the following opt
 exec mailgun_pkg.purge_queue;
 ```
 
-## PROCEDURE push_queue ## *NOTE: Updated for Release 0.5*
+## PROCEDURE push_queue ##
 
-*Warning: on Release 0.4 or earlier, this procedure only supports synchronous mode.*
+*NOTE: Updated for Release 0.5; on earlier releases, this procedure only supports synchronous mode.*
 
 Send all emails in the queue. This can be done synchronously or asynchronously. This pulls any emails from the queue in order of priority, enqueue time, and calls the Mailgun API for each.
 
