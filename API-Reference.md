@@ -296,12 +296,12 @@ end;
 
 ## PROCEDURE create_queue ##
 
-*NOTE: Updated for Release 0.5; earlier versions do not have parameters*
-
 Create the queue and related queue table for asynchronous emails. The queue is a required component for the API. The procedure has the following optional parameters:
 
 * **p_max_retries** - (default is 10) allow this many failures before giving up on a message
 * **p_retry_delay** - (default is 10) wait this many seconds before trying a failed message again
+
+> **NOTE: Updated for Release 0.5; earlier versions do not have these parameters**
 
 ```
 exec mailgun_pkg.create_queue;
@@ -317,11 +317,11 @@ exec mailgun_pkg.drop_queue;
 
 ## PROCEDURE purge_queue ##
 
-*NOTE: Updated for Release 0.5; earlier versions do not have the parameter*
-
 Purge any expired (failed) emails stuck in the queue. It takes the following optional parameter:
 
 * **p_msg_state** (default is EXPIRED) - msg_state to purge; NULL means ALL messages in the queue get dropped
+
+> **NOTE: Updated for Release 0.5; earlier versions do not have the parameter**
 
 ```
 exec mailgun_pkg.purge_queue;
@@ -329,7 +329,7 @@ exec mailgun_pkg.purge_queue;
 
 ## PROCEDURE push_queue ##
 
-*NOTE: Updated for Release 0.5; on earlier releases, this procedure only supports synchronous mode.*
+> **NOTE: Updated for Release 0.5; on earlier releases, this procedure only supports synchronous mode.**
 
 Send all emails in the queue. This can be done synchronously or asynchronously. This pulls any emails from the queue in order of priority, enqueue time, and calls the Mailgun API for each.
 
@@ -337,9 +337,9 @@ If the call to Mailgun fails on any particular email, it will stop further proce
 
 * **p_asynchronous** (default is TRUE)
 
-If TRUE (i.e. asynchronous), no COMMIT is issued and the queue will be processed in a separate session (via DBMS_JOB) after the session has issued a COMMIT. If the session issues a ROLLBACK, the queue will not be processed. This is the recommended setting for calling push_queue from an application process.
+If `p_asynchronous = TRUE` (i.e. asynchronous), no COMMIT is issued and the queue will be processed in a separate session (via DBMS_JOB) after the session has issued a COMMIT. If the session issues a ROLLBACK, the queue will not be processed. This is the recommended setting for calling push_queue from an application process.
 
-If FALSE (i.e. synchronous), the session will be COMMITted first and the queue processed in the calling session. The calling process will wait until the queue has been processed. This is the recommended setting for calling push_queue from a job set up expressly for this purpose.
+If `p_asynchronous = FALSE` (i.e. synchronous), the session will be COMMITted first and the queue processed in the calling session. The calling process will wait until the queue has been processed. This is the recommended setting for calling push_queue from a job set up expressly for this purpose.
 
 ```
 exec mailgun_pkg.push_queue(p_asynchronous => false);
@@ -358,7 +358,7 @@ Create a scheduler job to periodically call `push_queue`. It takes one parameter
 
 * **p_repeat_interval** - Override the default frequency for the job. The default frequency is every 5 minutes.
 
-Note: if you don't create a job to periodically call `push_queue`, you must call it in your code every time you send an email.
+> NOTE: if you decide to not create a job to periodically call `push_queue`, you must call it in your code every time you send an email.
 
 ```
 begin
