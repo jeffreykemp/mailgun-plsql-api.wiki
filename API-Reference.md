@@ -397,6 +397,8 @@ Returns an array of `t_mailgun_stat` which comprises the following attributes:
 * **stat_detail** - e.g. "total"
 * **val** - the number of email requests for this category
 
+**Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
+
 Get all stats for the last 7 days, by day:
 ```
 select * from table(mailgun_pkg.get_stats);
