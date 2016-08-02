@@ -113,6 +113,8 @@ If your schema has an older version of the mailgun API installed, uninstall it u
 @uninstall.sql
 ```
 
+> WARNING: this will drop all old email logs and any emails waiting in the queue to be processed.
+
 ## STEP 6: Enter your mailgun parameters ##
 
 Edit the following constants in `mailgun_pkg.pkb`:
