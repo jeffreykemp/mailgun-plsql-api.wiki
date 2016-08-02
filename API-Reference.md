@@ -375,6 +375,76 @@ Drop the scheduler job which calls push_queue.
 exec mailgun_pkg.drop_job;
 ```
 
+## FUNCTION get_stats ##
+
+> **NOTE: New to Release 0.5**
+
+Get email statistics.
+
+* **p_event_types** - default is "all"; comma-delimited list of event types (refer list below)
+* **p_resolution** - default is "day"; can be "hour", "day" or "month"
+* **p_start_time** - default is 7 days prior to end time
+* **p_end_time** - default is now
+* **p_duration** - time counting backwards from p_end_time in units of p_resolution, e.g. 7 days
+
+Valid event types (apart from "all") are: accepted, delivered, failed, opened, clicked, unsubscribed, complained, stored
+
+Returns an array of `t_mailgun_stat` which comprises the following attributes:
+
+* **stat_datetime** - date/time
+* **resolution** - hour, day or month
+* **stat_name** - e.g. "accepted" (refer to full list, below)
+* **stat_detail** - e.g. "total"
+* **val** - the number of email requests for this category
+
+Get all stats for the last 7 days, by day:
+```
+select * from table(mailgun_pkg.get_stats);
+```
+
+Get all delivered for the last 24 hours, by hour:
+```
+select * from table(mailgun_pkg.get_stats
+  (p_event_types => 'delivered'
+  ,p_resolution  => 'hour'
+  ,p_duration    => 24));
+```
+
+Get all failed in the prior two months, by month:
+```
+select * from table(mailgun_pkg.get_stats
+  (p_event_types => 'failed'
+  ,p_resolution  => 'month'
+  ,p_start_time  => add_months(trunc(sysdate,'MM'), -2)
+  ,p_end_time    => trunc(sysdate,'MM') - 0.00001
+  ));
+```
+
+The following statistics can be reported:
+
+* accepted
+  - incoming
+  - outgoing
+  - total
+* delivered
+  - smtp
+  - http
+  - total
+* failed.temporary - espblock
+* failed.permanent
+  - suppress-bounce
+  - suppress-unsubscribe
+  - suppress-complaint
+  - bounce
+  - total
+* stored - total
+* opened - total
+* clicked - total
+* unsubscribed - total
+* complained - total
+
+> NOTE: there are some limits that may result in the error `400 Bad Request`, e.g. asking for hourly resolution for more than a month.
+
 ## PROCEDURE verbose ##
 
 Set verbose option on/off; if set on, all data sent to/from mailgun server will be written to the debug log.
