@@ -445,6 +445,8 @@ The following statistics can be reported:
 
 > NOTE: there are some limits that may result in the error `400 Bad Request`, e.g. asking for hourly resolution for more than a month.
 
+> Refer to https://documentation.mailgun.com/api-stats.html for more information on retention periods and for explanations of the various statistics.
+
 ## PROCEDURE verbose ##
 
 Set verbose option on/off; if set on, all data sent to/from mailgun server will be written to the debug log.
