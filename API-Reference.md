@@ -164,7 +164,7 @@ begin
                   || '<p><a href="%unsubscribe_url%">Unsubscribe</a>'
     );
 
-  --mailgun_pkg.push_queue; --Release 0.5 only
+  mailgun_pkg.push_queue;
 
   commit;
 
@@ -269,7 +269,7 @@ begin
                   || '</body></html>'
     );
 
-  --mailgun_pkg.push_queue; --Release 0.5
+  mailgun_pkg.push_queue;
 
   commit;
 
@@ -301,8 +301,6 @@ Create the queue and related queue table for asynchronous emails. The queue is a
 * **p_max_retries** - (default is 10) allow this many failures before giving up on a message
 * **p_retry_delay** - (default is 10) wait this many seconds before trying a failed message again
 
-> **NOTE: Updated for Release 0.5; earlier versions do not have these parameters**
-
 ```
 exec mailgun_pkg.create_queue;
 ```
@@ -321,15 +319,11 @@ Purge any expired (failed) emails stuck in the queue. It takes the following opt
 
 * **p_msg_state** (default is EXPIRED) - msg_state to purge; NULL means ALL messages in the queue get dropped
 
-> **NOTE: Updated for Release 0.5; earlier versions do not have the parameter**
-
 ```
 exec mailgun_pkg.purge_queue;
 ```
 
 ## PROCEDURE push_queue ##
-
-> **NOTE: Updated for Release 0.5; on earlier releases, this procedure only supports synchronous mode.**
 
 Send all emails in the queue. This can be done synchronously or asynchronously. This pulls any emails from the queue in order of priority, enqueue time, and calls the Mailgun API for each.
 
@@ -377,17 +371,13 @@ exec mailgun_pkg.drop_job;
 
 ## FUNCTION get_stats ##
 
-> **NOTE: New to Release 0.5**
-
 Get email statistics.
 
-* **p_event_types** - default is "all"; comma-delimited list of event types (refer list below)
+* **p_event_types** - default is "all"; comma-delimited list of event types ("accepted", "delivered", "failed", "opened", "clicked", "unsubscribed", "complained", "stored")
 * **p_resolution** - default is "day"; can be "hour", "day" or "month"
 * **p_start_time** - default is 7 days prior to end time
 * **p_end_time** - default is now
 * **p_duration** - time counting backwards from p_end_time in units of p_resolution, e.g. 7 days
-
-Valid event types (apart from "all") are: accepted, delivered, failed, opened, clicked, unsubscribed, complained, stored
 
 Returns an array of `t_mailgun_stat` which comprises the following attributes:
 
@@ -424,21 +414,10 @@ select * from table(mailgun_pkg.get_stats
 
 The following statistics can be reported:
 
-* accepted
-  - incoming
-  - outgoing
-  - total
-* delivered
-  - smtp
-  - http
-  - total
+* accepted - incoming, outgoing, total
+* delivered - smtp, http, total
 * failed.temporary - espblock
-* failed.permanent
-  - suppress-bounce
-  - suppress-unsubscribe
-  - suppress-complaint
-  - bounce
-  - total
+* failed.permanent - suppress-bounce, suppress-unsubscribe, suppress-complaint, bounce, total
 * stored - total
 * opened - total
 * clicked - total
@@ -465,7 +444,7 @@ mailgun_pkg.verbose(false);
 
 ## Constants ##
 
-You can use the following constants to insert these substitution strings in your email subject or message. These are interpreted by Mailgun.
+You may use the following constants to insert these substitution strings in your email subject or message. These are interpreted by Mailgun.
 
 ```
 mailgun_pkg.unsubscribe_link_all = %unsubscribe_url%
@@ -477,7 +456,7 @@ mailgun_pkg.recipient_id         = %recipient.id%
 mailgun_pkg.recipient_email      = %recipient.email%
 ```
 
-You can use the following constant when sending a date as a formatted string to be interpreted by mailgun's API:
+You may use the following constant when sending a date as a formatted string to be interpreted by mailgun's API:
 
 ```
 mailgun_pkg.datetime_format      = Dy, dd Mon yyyy hh24:mi:ss tzh:tzm
