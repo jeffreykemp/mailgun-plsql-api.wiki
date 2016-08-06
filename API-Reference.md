@@ -23,7 +23,9 @@
 **Query Mailgun logs**
 * [FUNCTION get_stats](#function-get_stats)
 * [FUNCTION get_events](#function-get_events)
+> **Planned for release 0.6:**
 * [FUNCTION get_tags](#function-get_tags)
+* [PROCEDURE update_tag](#procedure-update_tag)
 
 **Other**
 * [PROCEDURE verbose](#procedure-verbose)
@@ -537,6 +539,23 @@ Returns a pipelined array of t_mailgun_tag:
 
 ```
 select * from table(mailgun_pkg.get_tags);
+```
+
+## PROCEDURE update_tag ##
+
+> **Planned for release 0.6**
+
+Add or update a tag.
+
+* **p_tag_name** - (required) name of the tag (cannot contain spaces)
+* **p_description** - (optional) description for the tag
+
+```
+begin
+  mailgun_pkg.update_tag
+    (p_tag_name    => 'mytag'
+    ,p_description => 'my tag description');
+end;
 ```
 
 ## PROCEDURE verbose ##
