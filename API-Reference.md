@@ -30,6 +30,12 @@
 * [PROCEDURE update_tag](#procedure-update_tag) *release 0.6*
 * [PROCEDURE delete_tag](#procedure-delete_tag) *release 0.6*
 
+**Suppressions**
+* [FUNCTION get_suppressions](#function-get_suppressions) *release 0.6*
+* [PROCEDURE delete_bounce](#procedure-delete_bounce) *release 0.6*
+* [PROCEDURE delete_unsubscribe](#procedure-delete_unsubscribe) *release 0.6*
+* [PROCEDURE delete_complaint](#procedure-delete_complaint) *release 0.6*
+
 **Other**
 * [PROCEDURE verbose](#procedure-verbose)
 * [Constants](#constants)
@@ -600,6 +606,91 @@ Delete a tag.
 ```
 begin
   mailgun_pkg.delete_tag (p_tag_name => 'badtag');
+end;
+```
+
+## FUNCTION get_suppressions ##
+
+> **Planned for release 0.6**
+
+Get bounces, unsubscribes, or spam complaints.
+
+* **p_type** - (required) 'bounces', 'unsubscribes' or 'complaints'
+* **p_limit** - max rows to fetch (default 100)
+
+Returns a pipelined array of t_mailgun_suppression:
+
+* **suppression_type** - bounce, unsubscribe, or complaint
+* **email_address**
+* **unsubscribe_tag** - unsubscribed from a particular tag
+* **bounce_code**
+* **bounce_error** - reason / error info for bounce
+* **created_dt** - date/time when the address was added to the list
+
+Get bounces
+```
+select * from table(mailgun_pkg.get_suppressions(p_type => 'bounces'));
+```
+
+Get unsubscribes
+```
+select * from table(mailgun_pkg.get_suppressions(p_type => 'unsubscribes'));
+```
+
+Get spam complaints
+```
+select * from table(mailgun_pkg.get_suppressions(p_type => 'complaints'));
+```
+
+## PROCEDURE delete_bounce ##
+
+> **Planned for release 0.6**
+
+Remove an email address from the bounce list.
+
+* **p_email_address** - (required)
+
+```
+begin
+  mailgun_pkg.delete_bounce (p_email_address => 'sample@example.com');
+end;
+```
+
+## PROCEDURE delete_unsubscribe ##
+
+> **Planned for release 0.6**
+
+Remove an email from the unsubscribed list.
+
+* **p_email_address** - (required)
+* **p_tag** - (optional) unsubscribe just from the specified tag
+
+```
+begin
+  mailgun_pkg.delete_unsubscribe (p_email_address => 'sample@example.com');
+end;
+```
+
+Remove an email from the unsubscribed list for a particular tag
+```
+begin
+  mailgun_pkg.delete_unsubscribe
+    (p_email_address => 'sample@example.com'
+    ,p_tag           => 'mytag');
+end;
+```
+
+## PROCEDURE delete_complaint ##
+
+> **Planned for release 0.6**
+
+Remove an email address from the spam complaints list.
+
+* **p_email_address** - (required)
+
+```
+begin
+  mailgun_pkg.delete_complaint (p_email_address => 'sample@example.com');
 end;
 ```
 
