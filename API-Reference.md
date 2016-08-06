@@ -25,6 +25,7 @@
 * [FUNCTION get_events](#function-get_events) *release 0.6*
 * [FUNCTION get_tags](#function-get_tags) *release 0.6*
 * [PROCEDURE update_tag](#procedure-update_tag) *release 0.6*
+* [PROCEDURE delete_tag](#procedure-delete_tag) *release 0.6*
 
 **Other**
 * [PROCEDURE verbose](#procedure-verbose)
@@ -554,6 +555,20 @@ begin
   mailgun_pkg.update_tag
     (p_tag_name    => 'mytag'
     ,p_description => 'my tag description');
+end;
+```
+
+## PROCEDURE delete_tag ##
+
+> **Planned for release 0.6**
+
+Delete a tag.
+
+* **p_tag_name** - (required) name of the tag (cannot contain spaces)
+
+```
+begin
+  mailgun_pkg.delete_tag (p_tag_name => 'badtag');
 end;
 ```
 
