@@ -1,21 +1,30 @@
 # INDEX #
 
+## Email address validation ##
 * [FUNCTION email_is_valid](#function-email_is_valid)
 * [PROCEDURE validate_email](#procedure-validate_email)
+
+## Sending emails ##
 * [PROCEDURE send_email](#procedure-send_email)
 * [PROCEDURE send_to](#procedure-send_to)
 * [PROCEDURE send_cc](#procedure-send_cc)
 * [PROCEDURE send_bcc](#procedure-send_bcc)
 * [PROCEDURE attach](#procedure-attach)
 * [PROCEDURE reset](#procedure-reset)
+
+## Email queue management ##
 * [PROCEDURE create_queue](#procedure-create_queue)
 * [PROCEDURE drop_queue](#procedure-drop_queue)
 * [PROCEDURE purge_queue](#procedure-purge_queue)
 * [PROCEDURE push_queue](#procedure-push_queue)
 * [PROCEDURE create_job](#procedure-create_job)
 * [PROCEDURE drop_job](#procedure-drop_job)
+
+## Query Mailgun logs ##
 * [FUNCTION get_stats](#function-get_stats)
 * [FUNCTION get_events](#function-get_events)
+
+## Other ##
 * [PROCEDURE verbose](#procedure-verbose)
 * [Constants](#constants)
 
