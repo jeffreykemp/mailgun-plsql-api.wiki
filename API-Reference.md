@@ -23,9 +23,8 @@
 **Query Mailgun logs**
 * [FUNCTION get_stats](#function-get_stats)
 * [FUNCTION get_events](#function-get_events)
-> **Planned for release 0.6:**
-* [FUNCTION get_tags](#function-get_tags)
-* [PROCEDURE update_tag](#procedure-update_tag)
+* [FUNCTION get_tags](#function-get_tags) *release 0.6*
+* [PROCEDURE update_tag](#procedure-update_tag) *release 0.6*
 
 **Other**
 * [PROCEDURE verbose](#procedure-verbose)
