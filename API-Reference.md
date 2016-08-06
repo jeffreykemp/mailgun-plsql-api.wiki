@@ -20,8 +20,9 @@
 * [PROCEDURE create_job](#procedure-create_job)
 * [PROCEDURE drop_job](#procedure-drop_job)
 
-**Query Mailgun logs**
+**Query Mailgun**
 * [FUNCTION get_stats](#function-get_stats)
+* [FUNCTION get_tag_stats](#function-get_tag_stats) *release 0.6*
 * [FUNCTION get_events](#function-get_events) *release 0.6*
 
 **Mailgun tags**
@@ -462,6 +463,34 @@ The following statistics can be reported:
 > NOTE: there are some limits that may result in the error `400 Bad Request`, e.g. asking for hourly resolution for more than a month.
 
 > Refer to https://documentation.mailgun.com/api-stats.html for more information on retention periods and for explanations of the various statistics.
+
+## FUNCTION get_tag_stats ##
+
+Get email statistics for a tag.
+
+* **p_tag** - (required) tag name - cannot contain spaces
+* **p_event_types** - default is "all"; comma-delimited list of event types ("accepted", "delivered", "failed", "opened", "clicked", "unsubscribed", "complained", "stored")
+* **p_resolution** - default is "day"; can be "hour", "day" or "month"
+* **p_start_time** - default is 7 days prior to end time
+* **p_end_time** - default is now
+* **p_duration** - time counting backwards from p_end_time in units of p_resolution, e.g. 7 days
+
+Returns an array of `t_mailgun_stat` which comprises the following attributes:
+
+* **stat_datetime** - date/time
+* **resolution** - hour, day or month
+* **stat_name** - e.g. "accepted" (refer to full list, below)
+* **stat_detail** - e.g. "total"
+* **val** - the number of email requests for this category
+
+**Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
+
+Get all stats for a tag for the last 7 days, by day:
+```
+select * from table(mailgun_pkg.get_tag_stats(p_tag => 'mytag'));
+```
+
+Refer to [get_stats](#procedure-get_stats) for more info about what is returned by this function.
 
 ## FUNCTION get_events ##
 
