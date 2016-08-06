@@ -584,13 +584,13 @@ select * from table(mailgun_pkg.get_tags);
 
 Add or update a tag.
 
-* **p_tag_name** - (required) name of the tag (cannot contain spaces)
+* **p_tag** - (required) name of the tag (cannot contain spaces)
 * **p_description** - (optional) description for the tag
 
 ```
 begin
   mailgun_pkg.update_tag
-    (p_tag_name    => 'mytag'
+    (p_tag         => 'mytag'
     ,p_description => 'my tag description');
 end;
 ```
@@ -601,11 +601,11 @@ end;
 
 Delete a tag.
 
-* **p_tag_name** - (required) name of the tag (cannot contain spaces)
+* **p_tag** - (required) name of the tag (cannot contain spaces)
 
 ```
 begin
-  mailgun_pkg.delete_tag (p_tag_name => 'badtag');
+  mailgun_pkg.delete_tag (p_tag => 'badtag');
 end;
 ```
 
