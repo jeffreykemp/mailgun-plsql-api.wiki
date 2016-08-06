@@ -615,12 +615,12 @@ end;
 
 Get bounces, unsubscribes, or spam complaints.
 
-* **p_type** - (required) 'bounces', 'unsubscribes' or 'complaints'
+* **p_type** - (required) `'bounces'`, `'unsubscribes'` or `'complaints'`
 * **p_limit** - max rows to fetch (default 100)
 
 Returns a pipelined array of t_mailgun_suppression:
 
-* **suppression_type** - bounce, unsubscribe, or complaint
+* **suppression_type** - `'bounce'`, `'unsubscribe'`, or `'complaint'`
 * **email_address**
 * **unsubscribe_tag** - unsubscribed from a particular tag
 * **bounce_code**
