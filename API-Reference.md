@@ -23,6 +23,8 @@
 **Query Mailgun logs**
 * [FUNCTION get_stats](#function-get_stats)
 * [FUNCTION get_events](#function-get_events) *release 0.6*
+
+** Mailgun tags**
 * [FUNCTION get_tags](#function-get_tags) *release 0.6*
 * [PROCEDURE update_tag](#procedure-update_tag) *release 0.6*
 * [PROCEDURE delete_tag](#procedure-delete_tag) *release 0.6*
