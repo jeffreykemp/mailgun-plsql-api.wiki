@@ -33,6 +33,7 @@
 **Suppressions**
 * [FUNCTION get_suppressions](#function-get_suppressions) *release 0.6*
 * [PROCEDURE delete_bounce](#procedure-delete_bounce) *release 0.6*
+* [PROCEDURE add_unsubscribe](#procedure-add_unsubscribe) *release 0.6*
 * [PROCEDURE delete_unsubscribe](#procedure-delete_unsubscribe) *release 0.6*
 * [PROCEDURE delete_complaint](#procedure-delete_complaint) *release 0.6*
 
@@ -656,6 +657,30 @@ begin
 end;
 ```
 
+## PROCEDURE add_unsubscribe ##
+
+> **Planned for release 0.6**
+
+Add an email to the unsubscribed list.
+
+* **p_email_address** - (required)
+* **p_tag** - (optional) just for the specified tag
+
+```
+begin
+  mailgun_pkg.add_unsubscribe (p_email_address => 'sample@example.com');
+end;
+```
+
+Add an email to the unsubscribed list for a particular tag
+```
+begin
+  mailgun_pkg.add_unsubscribe
+    (p_email_address => 'sample@example.com'
+    ,p_tag           => 'mytag');
+end;
+```
+
 ## PROCEDURE delete_unsubscribe ##
 
 > **Planned for release 0.6**
@@ -663,7 +688,7 @@ end;
 Remove an email from the unsubscribed list.
 
 * **p_email_address** - (required)
-* **p_tag** - (optional) unsubscribe just from the specified tag
+* **p_tag** - (optional) just for the specified tag
 
 ```
 begin
