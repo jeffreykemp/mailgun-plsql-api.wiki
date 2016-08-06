@@ -23,6 +23,7 @@
 **Query Mailgun logs**
 * [FUNCTION get_stats](#function-get_stats)
 * [FUNCTION get_events](#function-get_events)
+* [FUNCTION get_tags](#function-get_tags)
 
 **Other**
 * [PROCEDURE verbose](#procedure-verbose)
@@ -519,6 +520,23 @@ select * from table(mailgun_pkg1.get_events
   ,p_end_time   => date'2016-08-06' - 0.00001
   ,p_recipient  => 'gmail OR hotmail'
   ));
+```
+
+## FUNCTION get_tags ##
+
+> **Planned for release 0.6**
+
+Get a list of tags.
+
+* **p_limit** - maximum number of records to return (default 100)
+
+Returns a pipelined array of t_mailgun_tag:
+
+* **tag_name**
+* **description**
+
+```
+select * from table(mailgun_pkg1.get_tags);
 ```
 
 ## PROCEDURE verbose ##
