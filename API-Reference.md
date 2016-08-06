@@ -514,7 +514,7 @@ select * from table(mailgun_pkg.get_events
 
 Get emails successfully sent to anyone with a gmail or hotmail address on a particular day:
 ```
-select * from table(mailgun_pkg1.get_events
+select * from table(mailgun_pkg.get_events
   (p_event      => 'delivered'
   ,p_start_time => date'2016-08-05'
   ,p_end_time   => date'2016-08-06' - 0.00001
@@ -536,7 +536,7 @@ Returns a pipelined array of t_mailgun_tag:
 * **description**
 
 ```
-select * from table(mailgun_pkg1.get_tags);
+select * from table(mailgun_pkg.get_tags);
 ```
 
 ## PROCEDURE verbose ##
