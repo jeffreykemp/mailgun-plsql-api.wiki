@@ -12,7 +12,7 @@
 * [PROCEDURE attach](#procedure-attach)
 * [PROCEDURE reset](#procedure-reset)
 
-## Email queue management ##
+## Email queue/job management ##
 * [PROCEDURE create_queue](#procedure-create_queue)
 * [PROCEDURE drop_queue](#procedure-drop_queue)
 * [PROCEDURE purge_queue](#procedure-purge_queue)
