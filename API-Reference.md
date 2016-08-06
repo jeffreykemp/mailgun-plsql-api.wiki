@@ -428,6 +428,69 @@ The following statistics can be reported:
 
 > Refer to https://documentation.mailgun.com/api-stats.html for more information on retention periods and for explanations of the various statistics.
 
+## FUNCTION get_events ##
+
+> **Planned for release 0.6**
+
+Get a log of email events from mailgun for your account.
+
+* **p_start_time** - default is now; query starting from this date/time
+* **p_end_time** - stop returning events at this date/time; if this is a date/time *prior* to p_start_time, the events will be returned in reverse order. Default is to go back in history as far as possible.
+* **p_page_size** - rows to fetch per API call; default 20; max 300
+* **p_event** - [filter expression](https://documentation.mailgun.com/api-events.html#filter-expression) on event type (accepted,rejected,delivered,failed,opened,clicked,unsubscribed,complained,stored)
+* **p_sender** - [filter expression](https://documentation.mailgun.com/api-events.html#filter-expression), e.g. `'"sample@example.com"'`
+* **p_recipient** - [filter expression](https://documentation.mailgun.com/api-events.html#filter-expression), e.g. `'gmail OR hotmail'`
+* **p_subject** - [filter expression](https://documentation.mailgun.com/api-events.html#filter-expression), e.g. `'foo AND bar'`
+* **p_tags** - [filter expression](https://documentation.mailgun.com/api-events.html#filter-expression), e.g. `'NOT internal'`
+* **p_severity** - for failed events: `'temporary'` or `'permanent'`
+
+Returns a pipelined array of t_mailgun_event:
+
+* **event** - event type
+* **event_ts** - date/time
+* **event_id** - unique id within the day
+* **message_id**
+* **sender**
+* **recipient**
+* **subject**
+* **attachments** - comma-delimited list of file names
+* **size_bytes** - total size in bytes of message and attachments
+* **method** - e.g. smtp or http
+* **tags** - comma-delimited list of tags
+* **user_variables** - comma-delimited list of name/value pairs
+* **log_level** - e.g. error, info
+* **failed_severity** - e.g. temporary, permanent
+* **failed_reason**
+* **delivery_status**
+* **geolocation** - for opened/clicked events
+* **recipient_ip** - for opened/clicked events
+* **client_info** - for opened/clicked events
+* **client_user_agent** - for opened/clicked events
+
+**Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
+
+Get recent events log:
+```
+select * from table(mailgun_pkg.get_events);
+```
+
+Get failed emails, 50 records per API call:
+```
+select * from table(mailgun_pkg.get_events
+  (p_page_size => 50
+  ,p_event     => 'failed'));
+```
+
+Get emails successfully sent to anyone with a gmail or hotmail address on a particular day:
+```
+select * from table(mailgun_pkg1.get_events
+  (p_event      => 'delivered'
+  ,p_start_time => date'2016-08-05'
+  ,p_end_time   => date'2016-08-06' - 0.00001
+  ,p_recipient  => 'gmail OR hotmail'
+  ));
+```
+
 ## PROCEDURE verbose ##
 
 Set verbose option on/off; if set on, all data sent to/from mailgun server will be written to the debug log.
@@ -460,4 +523,10 @@ You may use the following constant when sending a date as a formatted string to 
 
 ```
 mailgun_pkg.datetime_format      = Dy, dd Mon yyyy hh24:mi:ss tzh:tzm
+```
+
+You may use the following constant if you don't have access to `UTL_TCP.CRLF`:
+
+```
+mailgun_pkg.crlf                 = CRLF
 ```
