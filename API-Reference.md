@@ -490,7 +490,7 @@ Get all stats for a tag for the last 7 days, by day:
 select * from table(mailgun_pkg.get_tag_stats(p_tag => 'mytag'));
 ```
 
-Refer to [get_stats](#procedure-get_stats) for more info about what is returned by this function.
+Refer to [get_stats](#function-get_stats) for more info about what is returned by this function.
 
 ## FUNCTION get_events ##
 
