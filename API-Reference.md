@@ -739,7 +739,7 @@ end;
 
 ## PROCEDURE verbose ##
 
-Set verbose option on/off; if set on, all data sent to/from mailgun server will be written to the debug log.
+Set verbose option on/off; if set on, all data sent to/from mailgun server in the current session will be written to the debug log.
 
 Turn verbose mode on:
 ```
