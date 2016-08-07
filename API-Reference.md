@@ -575,6 +575,8 @@ Returns a pipelined array of t_mailgun_tag:
 * **tag_name**
 * **description**
 
+**Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
+
 ```
 select * from table(mailgun_pkg.get_tags);
 ```
@@ -585,10 +587,12 @@ select * from table(mailgun_pkg.get_tags);
 
 Add or update a tag.
 
-> Note: you don't need to create a tag in order to use it. It will be created automatically the first time it's used (e.g. when you call [`send_email`](#procedure-send_email)
+> Note: you don't need to create a tag in order to use it. It will be created automatically the first time it's used (e.g. when you call [`send_email`](#procedure-send_email)).
 
 * **p_tag** - (required) name of the tag (cannot contain spaces)
 * **p_description** - (optional) description for the tag
+
+**Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
 
 ```
 begin
@@ -605,6 +609,8 @@ end;
 Delete a tag.
 
 * **p_tag** - (required) name of the tag (cannot contain spaces)
+
+**Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
 
 ```
 begin
@@ -630,6 +636,8 @@ Returns a pipelined array of t_mailgun_suppression:
 * **bounce_error** - reason / error info for bounce
 * **created_dt** - date/time when the address was added to the list
 
+**Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
+
 Get bounces
 ```
 select * from table(mailgun_pkg.get_suppressions(p_type => 'bounces'));
@@ -653,6 +661,8 @@ Remove an email address from the bounce list.
 
 * **p_email_address** - (required)
 
+**Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
+
 ```
 begin
   mailgun_pkg.delete_bounce (p_email_address => 'sample@example.com');
@@ -667,6 +677,8 @@ Add an email to the unsubscribed list.
 
 * **p_email_address** - (required)
 * **p_tag** - (optional) just for the specified tag
+
+**Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
 
 ```
 begin
@@ -692,6 +704,8 @@ Remove an email from the unsubscribed list.
 * **p_email_address** - (required)
 * **p_tag** - (optional) just for the specified tag
 
+**Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
+
 ```
 begin
   mailgun_pkg.delete_unsubscribe (p_email_address => 'sample@example.com');
@@ -714,6 +728,8 @@ end;
 Remove an email address from the spam complaints list.
 
 * **p_email_address** - (required)
+
+**Requires**: Mailgun Private API Key, Mailgun API URL, your Mailgun Domain
 
 ```
 begin
