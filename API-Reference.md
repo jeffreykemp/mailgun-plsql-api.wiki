@@ -585,6 +585,8 @@ select * from table(mailgun_pkg.get_tags);
 
 Add or update a tag.
 
+> Note: you don't need to create a tag in order to use it. It will be created automatically the first time it's used (e.g. when you call [`send_email`](#procedure-send_email)
+
 * **p_tag** - (required) name of the tag (cannot contain spaces)
 * **p_description** - (optional) description for the tag
 
