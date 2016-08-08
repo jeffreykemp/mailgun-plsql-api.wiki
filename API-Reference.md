@@ -751,7 +751,7 @@ Set up the system or update your mailgun parameters. This updates the `mailgun_s
 * **p_wallet_path**
 * **p_wallet_password**
 
-For more info, refer to the Installation instructions.
+For more info, refer to the [Installation instructions](Installation).
 
 ## PROCEDURE verbose ##
 
