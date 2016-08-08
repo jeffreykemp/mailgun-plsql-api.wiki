@@ -812,6 +812,13 @@ begin
 end;
 ```
 
+Set a custom log retention period:
+```
+begin
+  mailgun_pkg.init (p_log_retention_days => 25);
+end;
+```
+
 ## PROCEDURE verbose ##
 
 > **REMOVED in release 0.6**
