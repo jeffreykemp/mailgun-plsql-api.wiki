@@ -622,6 +622,8 @@ Add or update a tag.
 
 > Note: you don't need to create a tag in order to use it. It will be created automatically the first time it's used (e.g. when you call [`send_email`](#procedure-send_email)).
 
+> Warning: Mailgun tag limit per domain is 4000.
+
 * **p_tag** - (required) name of the tag (cannot contain spaces)
 * **p_description** - (optional) description for the tag
 
