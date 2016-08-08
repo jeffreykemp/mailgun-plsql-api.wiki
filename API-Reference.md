@@ -108,12 +108,12 @@ suggested: chunkylover53@aol.com
 
 Sends an email. To add any attachments, call the attach procedures before calling this. To add multiple recipients, call the send_to/send_cc/send_bcc procedures before calling it. Does not commit - for the email to be sent your program must issue a COMMIT. If your program issues a ROLLBACK instead, the email will not be sent.
 
-To send an email immediately, call [`mailgun_pkg.push_queue`](#procedure-push_queue) immediately after.
+To send an email immediately, call [`mailgun_pkg.push_queue`](#procedure-push_queue) immediately after. Otherwise, if you've created the job using [create_job](#procedure-create_job), it will be picked up the next time the job runs.
 
 Parameters are:
 
 * **p_from_name** - name of sender
-* **p_from_email** - (required) email address of sender
+* **p_from_email** - email address of sender (required if a default sender email has not been set - refer to [init](#procedure-init))
 * **p_reply_to** - email address for Reply To
 * **p_to_name** - name of recipient
 * **p_to_email** - (required if no recipients already added) email address of recipient(s); don't set this if you have set up recipients using the send_xx procedures
@@ -785,6 +785,8 @@ Set up the system or update your mailgun parameters. This updates the `mailgun_s
 * **p_wallet_path** - your Oracle wallet path
 * **p_wallet_password** - your Oracle wallet password
 * **p_log_retention_days** - number of days to retain email logs (used by [`purge_logs`](#procedure-purge_logs))
+* **p_default_sender_name** - default sender name (only used if default sender email is used; optional)
+* **p_default_sender_email** - default sender email address (used if p_from_email is left blank)
 
 For more info, refer to the [Installation instructions](Installation).
 
@@ -819,6 +821,15 @@ Set a custom log retention period:
 ```
 begin
   mailgun_pkg.init (p_log_retention_days => 25);
+end;
+```
+
+Set a default sender:
+```
+begin
+  mailgun_pkg.init
+    (p_default_sender_name => 'Postmaster'
+    ,p_default_sender_email => 'postmaster@example.com');
 end;
 ```
 
