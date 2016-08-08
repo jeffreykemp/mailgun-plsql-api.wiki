@@ -19,6 +19,9 @@
 * [PROCEDURE push_queue](#procedure-push_queue)
 * [PROCEDURE create_job](#procedure-create_job)
 * [PROCEDURE drop_job](#procedure-drop_job)
+* [PROCEDURE purge_logs](#procedure-purge_logs) *release 0.6*
+* [PROCEDURE create_purge_job](#procedure-create_purge_job) *release 0.6*
+* [PROCEDURE drop_purge_job](#procedure-drop_purge_job) *release 0.6*
 
 **Query Mailgun**
 * [FUNCTION get_stats](#function-get_stats)
@@ -105,7 +108,7 @@ suggested: chunkylover53@aol.com
 
 Sends an email. To add any attachments, call the attach procedures before calling this. To add multiple recipients, call the send_to/send_cc/send_bcc procedures before calling it. Does not commit - for the email to be sent your program must issue a COMMIT. If your program issues a ROLLBACK instead, the email will not be sent.
 
-To send an email immediately ("synchronously"), call `mailgun_pkg.push_queue` immediately after (push_queue does commit first).
+To send an email immediately, call [`mailgun_pkg.push_queue`](#procedure-push_queue) immediately after.
 
 Parameters are:
 
@@ -171,7 +174,7 @@ Refer to the send_xx and attach procedures (below) for more samples.
 
 ## PROCEDURE send_to ##
 
-Add a recipient to the "To" list. Call this BEFORE send_email. Parameters:
+Add a recipient to the "To" list. Call this BEFORE [`send_email`](#procedure-send_email). Parameters:
 
 * **p_email** - (required) email address or email spec (e.g. `Bob Jones <bob.jones@example.com>`)
 * **p_name** - Full name of recipient (if not set, it will use First + Last name if provided)
@@ -221,7 +224,7 @@ end;
 
 ## PROCEDURE send_cc ##
 
-Add a recipient to the "CC" (Carbon Copy) list. Call this BEFORE send_email. Parameters:
+Add a recipient to the "CC" (Carbon Copy) list. Call this BEFORE [`send_email`](#procedure-send_email). Parameters:
 
 * **p_email** - (required) email address or email spec (e.g. `Bob Jones <bob.jones@example.com>`)
 * **p_name** - Full name of recipient (if not set, it will use First + Last name if provided)
@@ -238,7 +241,7 @@ end;
 
 ## PROCEDURE send_bcc ##
 
-Add a recipient to the "BCC" (Blind Carbon Copy) list. Call this BEFORE send_email. Parameters:
+Add a recipient to the "BCC" (Blind Carbon Copy) list. Call this BEFORE [`send_email`](#procedure-send_email). Parameters:
 
 * **p_email** - (required) email address or email spec (e.g. `Bob Jones <bob.jones@example.com>`)
 * **p_name** - Full name of recipient (if not set, it will use First + Last name if provided)
@@ -255,7 +258,7 @@ end;
 
 ## PROCEDURE attach ##
 
-Call this BEFORE send_email to add an attachment or inline image. Multiple attachments may be added. If inline is true, you can include the image in the email message by:
+Call this BEFORE [`send_email`](#procedure-send_email) to add an attachment or inline image. Multiple attachments may be added. If inline is true, you can include the image in the email message by:
 ```
 <img src="cid:myfilename.jpg">
 ```
@@ -375,13 +378,13 @@ If the call to Mailgun fails on any particular email, it will stop further proce
 
 * **p_asynchronous** (default is TRUE)
 
-If `p_asynchronous = TRUE` (i.e. asynchronous), no COMMIT is issued and the queue will be processed in a separate session (via DBMS_JOB) after the session has issued a COMMIT. If the session issues a ROLLBACK, the queue will not be processed. This is the recommended setting for calling push_queue from an application process.
-
-If `p_asynchronous = FALSE` (i.e. synchronous), the session will be COMMITted first and the queue processed in the calling session. The calling process will wait until the queue has been processed. This is the recommended setting for calling push_queue from a job set up expressly for this purpose.
+If `p_asynchronous = FALSE` (i.e. synchronous), the session will be COMMITted first and the queue processed in the calling session. The calling process will wait until the queue has been processed. This is the recommended setting for calling [`push_queue`](#procedure-push_queue) from a job set up for this purpose.
 
 ```
 exec mailgun_pkg.push_queue(p_asynchronous => false);
 ```
+
+If `p_asynchronous = TRUE` (i.e. asynchronous), no COMMIT is issued and the queue will be processed in a separate session (via DBMS_JOB) after the session has issued a COMMIT. If the session issues a ROLLBACK, the queue will not be processed. This is the recommended setting for calling push_queue from an application process.
 
 ```
 begin
@@ -392,25 +395,54 @@ end;
 
 ## PROCEDURE create_job ##
 
-Create a scheduler job to periodically call `push_queue`. It takes one parameter:
+Create a scheduler job to periodically call [`push_queue`](#procedure-push_queue). It takes one parameter:
 
 * **p_repeat_interval** - Override the default frequency for the job. The default frequency is every 5 minutes.
 
-> NOTE: if you decide to not create a job to periodically call `push_queue`, you must call it in your code every time you send an email.
+> NOTE: if you decide to not create a job to periodically call [`push_queue`](#procedure-push_queue), you must call it in your code every time you send an email.
 
 ```
-begin
-  mailgun_pkg.create_job
-    (p_repeat_interval => 'FREQ=MINUTELY;INTERVAL=10;');
-end;
+exec mailgun_pkg.create_job (p_repeat_interval => 'FREQ=MINUTELY;INTERVAL=10;');
 ```
 
 ## PROCEDURE drop_job ##
 
-Drop the scheduler job which calls push_queue.
+Drop the scheduler job which calls [`push_queue`](#procedure-push_queue).
 
 ```
 exec mailgun_pkg.drop_job;
+```
+
+## PROCEDURE purge_logs ##
+
+> **Planned for release 0.6**
+
+Delete `mailgun_email_logs` where `requested_ts` is older than the selected retention period. Issues a COMMIT.
+
+* **p_log_retention_days** - override the default log retention period (number of days); if not set, the current setting is used; if that's not set, the default is 30 days.
+
+```
+exec mailgun_pkg.purge_logs (p_log_retention_days => 25);
+```
+
+## PROCEDURE create_purge_job ##
+
+> **Planned for release 0.6**
+
+Create a job to periodically call [`purge_logs`](#procedure-purge_logs). Default is to run every Sunday at 12am.
+
+```
+exec mailgun_pkg.create_purge_job (p_repeat_interval => 'FREQ=DAILY;BYHOUR=0;');
+```
+
+## PROCEDURE drop_purge_job ##
+
+> **Planned for release 0.6**
+
+Drop the job that calls [`purge_logs`](#procedure-purge_logs).
+
+```
+exec mailgun_pkg.drop_purge_job;
 ```
 
 ## FUNCTION get_stats ##
