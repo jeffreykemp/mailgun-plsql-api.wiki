@@ -742,7 +742,7 @@ end;
 
 > **Planned for release 0.6**
 
-Set up the system or update your mailgun parameters. This updates the `mailgun_settings` table. Each parameter may be set or unset independently; parameters not specifically set will be left unchanged.
+Set up the system or update your mailgun parameters. This updates the `mailgun_settings` table. Each parameter may be set or unset independently; parameters not specifically set will be left unchanged. If successful, this procedure issues a COMMIT.
 
 * **p_public_api_key**
 * **p_private_api_key**
@@ -752,6 +752,33 @@ Set up the system or update your mailgun parameters. This updates the `mailgun_s
 * **p_wallet_password**
 
 For more info, refer to the [Installation instructions](Installation).
+
+Set your mailgun parameters:
+```
+begin
+  mailgun_pkg.init
+    (p_public_api_key  => '...your PUBLIC Mailgun API key...'
+    ,p_private_api_key => '...your SECRET Mailgun API key...'
+    ,p_my_domain       => '...your domain...');
+end;
+```
+
+Set up your Oracle Wallet details (for option 1):
+```
+begin
+  mailgun_pkg.init
+    (p_wallet_path     => '...your wallet path...'
+    ,p_wallet_password => '...your wallet password...');
+end;
+```
+
+Set up the API url for your Reverse Proxy (for option 2):
+```
+begin
+  mailgun_pkg.init
+    (p_api_url => 'http://api.mydomain.com/mailgun/v3/');
+end;
+```
 
 ## PROCEDURE verbose ##
 
