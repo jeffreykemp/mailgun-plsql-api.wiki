@@ -38,7 +38,8 @@
 * [PROCEDURE delete_complaint](#procedure-delete_complaint) *release 0.6*
 
 **Other**
-* [PROCEDURE verbose](#procedure-verbose)
+* [PROCEDURE init](#procedure-init) *release 0.6*
+* [PROCEDURE verbose](#procedure-verbose) *REMOVED in release 0.6*
 * [Constants](#constants)
 
 ## FUNCTION email_is_valid ##
@@ -737,7 +738,24 @@ begin
 end;
 ```
 
+## PROCEDURE init ##
+
+> **Planned for release 0.6**
+
+Set up the system or update your mailgun parameters. This updates the `mailgun_settings` table. Each parameter may be set or unset independently; parameters not specifically set will be left unchanged.
+
+* **p_public_api_key**
+* **p_private_api_key**
+* **p_my_domain**
+* **p_api_url**
+* **p_wallet_path**
+* **p_wallet_password**
+
+For more info, refer to the Installation instructions.
+
 ## PROCEDURE verbose ##
+
+> **REMOVED in release 0.6**
 
 Set verbose option on/off; if set on, all data sent to/from mailgun server in the current session will be written to the debug log.
 
