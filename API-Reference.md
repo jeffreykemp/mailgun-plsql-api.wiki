@@ -782,6 +782,7 @@ Set up the system or update your mailgun parameters. This updates the `mailgun_s
 * **p_api_url** - if not set, the default https mailgun endpoint will be used - change this if you are using Method 2 (Reverse Proxy)
 * **p_wallet_path** - your Oracle wallet path
 * **p_wallet_password** - your Oracle wallet password
+* **p_log_retention_days** - number of days to retain email logs (used by [`purge_logs`](#procedure-purge_logs))
 
 For more info, refer to the [Installation instructions](Installation).
 
