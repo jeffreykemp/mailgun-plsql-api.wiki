@@ -19,30 +19,29 @@
 * [PROCEDURE push_queue](#procedure-push_queue)
 * [PROCEDURE create_job](#procedure-create_job)
 * [PROCEDURE drop_job](#procedure-drop_job)
-* [PROCEDURE purge_logs](#procedure-purge_logs) *release 0.6*
-* [PROCEDURE create_purge_job](#procedure-create_purge_job) *release 0.6*
-* [PROCEDURE drop_purge_job](#procedure-drop_purge_job) *release 0.6*
+* [PROCEDURE purge_logs](#procedure-purge_logs)
+* [PROCEDURE create_purge_job](#procedure-create_purge_job)
+* [PROCEDURE drop_purge_job](#procedure-drop_purge_job)
 
 **Query Mailgun**
 * [FUNCTION get_stats](#function-get_stats)
-* [FUNCTION get_tag_stats](#function-get_tag_stats) *release 0.6*
-* [FUNCTION get_events](#function-get_events) *release 0.6*
+* [FUNCTION get_tag_stats](#function-get_tag_stats)
+* [FUNCTION get_events](#function-get_events)
 
 **Mailgun tags**
-* [FUNCTION get_tags](#function-get_tags) *release 0.6*
-* [PROCEDURE update_tag](#procedure-update_tag) *release 0.6*
-* [PROCEDURE delete_tag](#procedure-delete_tag) *release 0.6*
+* [FUNCTION get_tags](#function-get_tags)
+* [PROCEDURE update_tag](#procedure-update_tag)
+* [PROCEDURE delete_tag](#procedure-delete_tag)
 
 **Suppressions** (bounces, unsubscribes, and spam complaints)
-* [FUNCTION get_suppressions](#function-get_suppressions) *release 0.6*
-* [PROCEDURE delete_bounce](#procedure-delete_bounce) *release 0.6*
-* [PROCEDURE add_unsubscribe](#procedure-add_unsubscribe) *release 0.6*
-* [PROCEDURE delete_unsubscribe](#procedure-delete_unsubscribe) *release 0.6*
-* [PROCEDURE delete_complaint](#procedure-delete_complaint) *release 0.6*
+* [FUNCTION get_suppressions](#function-get_suppressions)
+* [PROCEDURE delete_bounce](#procedure-delete_bounce)
+* [PROCEDURE add_unsubscribe](#procedure-add_unsubscribe)
+* [PROCEDURE delete_unsubscribe](#procedure-delete_unsubscribe)
+* [PROCEDURE delete_complaint](#procedure-delete_complaint)
 
 **Other**
-* [PROCEDURE init](#procedure-init) *release 0.6*
-* [PROCEDURE verbose](#procedure-verbose) *REMOVED in release 0.6*
+* [PROCEDURE init](#procedure-init)
 * [Constants](#constants)
 
 ## FUNCTION email_is_valid ##
@@ -346,7 +345,7 @@ end;
 Create the queue and related queue table for asynchronous emails. The queue is a required component for the API. The procedure has the following optional parameters:
 
 * **p_max_retries** - (default is 10) allow this many failures before giving up on a message
-* **p_retry_delay** - (default is 10 (*changed default to 60 in release 0.6*)) wait this many seconds before trying a failed message again
+* **p_retry_delay** - (default is 60) wait this many seconds before trying a failed message again
 
 ```
 exec mailgun_pkg.create_queue;
@@ -415,8 +414,6 @@ exec mailgun_pkg.drop_job;
 
 ## PROCEDURE purge_logs ##
 
-> **Planned for release 0.6**
-
 Delete `mailgun_email_logs` where `requested_ts` is older than the selected retention period. Issues a COMMIT.
 
 * **p_log_retention_days** - override the default log retention period (number of days); if not set, the current setting is used; if that's not set, the default is 30 days.
@@ -427,8 +424,6 @@ exec mailgun_pkg.purge_logs (p_log_retention_days => 25);
 
 ## PROCEDURE create_purge_job ##
 
-> **Planned for release 0.6**
-
 Create a job to periodically call [`purge_logs`](#procedure-purge_logs). Default is to run every Sunday at 12am.
 
 ```
@@ -436,8 +431,6 @@ exec mailgun_pkg.create_purge_job (p_repeat_interval => 'FREQ=DAILY;BYHOUR=0;');
 ```
 
 ## PROCEDURE drop_purge_job ##
-
-> **Planned for release 0.6**
 
 Drop the job that calls [`purge_logs`](#procedure-purge_logs).
 
@@ -534,8 +527,6 @@ Refer to [get_stats](#function-get_stats) for more info about what is returned b
 
 ## FUNCTION get_events ##
 
-> **Planned for release 0.6**
-
 Get a log of email events from mailgun for your account.
 
 * **p_start_time** - default is now; query starting from this date/time
@@ -597,8 +588,6 @@ select * from table(mailgun_pkg.get_events
 
 ## FUNCTION get_tags ##
 
-> **Planned for release 0.6**
-
 Get a list of tags.
 
 * **p_limit** - maximum number of records to return (default 100)
@@ -615,8 +604,6 @@ select * from table(mailgun_pkg.get_tags);
 ```
 
 ## PROCEDURE update_tag ##
-
-> **Planned for release 0.6**
 
 Add or update a tag.
 
@@ -639,8 +626,6 @@ end;
 
 ## PROCEDURE delete_tag ##
 
-> **Planned for release 0.6**
-
 Delete a tag.
 
 * **p_tag** - (required) name of the tag (cannot contain spaces)
@@ -654,8 +639,6 @@ end;
 ```
 
 ## FUNCTION get_suppressions ##
-
-> **Planned for release 0.6**
 
 Get bounces, unsubscribes, or spam complaints.
 
@@ -690,8 +673,6 @@ select * from table(mailgun_pkg.get_suppressions(p_type => 'complaints'));
 
 ## PROCEDURE delete_bounce ##
 
-> **Planned for release 0.6**
-
 Remove an email address from the bounce list.
 
 * **p_email_address** - (required)
@@ -705,8 +686,6 @@ end;
 ```
 
 ## PROCEDURE add_unsubscribe ##
-
-> **Planned for release 0.6**
 
 Add an email to the unsubscribed list.
 
@@ -732,8 +711,6 @@ end;
 
 ## PROCEDURE delete_unsubscribe ##
 
-> **Planned for release 0.6**
-
 Remove an email from the unsubscribed list.
 
 * **p_email_address** - (required)
@@ -758,8 +735,6 @@ end;
 
 ## PROCEDURE delete_complaint ##
 
-> **Planned for release 0.6**
-
 Remove an email address from the spam complaints list.
 
 * **p_email_address** - (required)
@@ -773,8 +748,6 @@ end;
 ```
 
 ## PROCEDURE init ##
-
-> **Planned for release 0.6**
 
 Set up the system or update your mailgun parameters. This updates the `mailgun_settings` table. Each parameter may be set or unset independently; parameters not specifically set will be left unchanged. If successful, this procedure issues a COMMIT.
 
@@ -827,22 +800,6 @@ begin
     ,p_default_sender_email => 'postmaster@example.com'
     ,p_queue_expiration     => (48 * 60 * 60));
 end;
-```
-
-## PROCEDURE verbose ##
-
-> **REMOVED in release 0.6**
-
-Set verbose option on/off; if set on, all data sent to/from mailgun server in the current session will be written to the debug log.
-
-Turn verbose mode on:
-```
-mailgun_pkg.verbose;
-```
-
-Turn verbose mode off:
-```
-mailgun_pkg.verbose(false);
 ```
 
 ## Constants ##
