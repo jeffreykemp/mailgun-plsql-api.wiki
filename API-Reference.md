@@ -346,7 +346,7 @@ end;
 Create the queue and related queue table for asynchronous emails. The queue is a required component for the API. The procedure has the following optional parameters:
 
 * **p_max_retries** - (default is 10) allow this many failures before giving up on a message
-* **p_retry_delay** - (default is 10) wait this many seconds before trying a failed message again
+* **p_retry_delay** - (default is 10 (*changed default to 60 in release 0.6*)) wait this many seconds before trying a failed message again
 
 ```
 exec mailgun_pkg.create_queue;
