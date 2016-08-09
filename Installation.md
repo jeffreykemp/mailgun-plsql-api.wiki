@@ -115,34 +115,48 @@ If your schema has an older version of the mailgun API installed, uninstall it u
 
 > WARNING: this will drop all old email logs and any emails waiting in the queue to be processed.
 
-## STEP 6: Enter your mailgun parameters ##
+## STEP 6: Setup your mailgun parameters ##
 
-Edit the following constants in `mailgun_pkg.pkb`:
+Run the following to set your mailgun parameters:
+```
+begin
+  mailgun_pkg.init
+    (p_public_api_key  => '...your PUBLIC Mailgun API key...'
+    ,p_private_api_key => '...your SECRET Mailgun API key...'
+    ,p_my_domain       => '...your domain...');
+end;
+```
 
-* `g_public_api_key` - required for validating email addresses
-* `g_private_api_key` - required for sending emails
-* `g_my_domain` - required for sending emails
+**If you are using Method 1 (Oracle Wallet)**
+Run this to set your wallet path and password:
+```
+begin
+  mailgun_pkg.init
+    (p_wallet_path     => '...your wallet path...'
+    ,p_wallet_password => '...your wallet password...');
+end;
+```
 
-**If you are using Method 1 (Oracle Wallet)**, edit the following:
-
-* `g_wallet_path` - your wallet path
-* `g_wallet_password` - your wallet password
-
-**If you are using Method 2 (Reverse Proxy)**, edit the following:
-
-* `g_api_url` - change from the default to point to your API url, and use http:, e.g.
-
-        g_api_url constant varchar2(200) := 'http://api.mydomain.com/mailgun/v3/';
+**If you are using Method 2 (Reverse Proxy)**
+Run this to change from the default to point to your API url, and use http:, e.g.:
+```
+begin
+  mailgun_pkg.init
+    (p_api_url => 'http://api.mydomain.com/mailgun/v3/');
+end;
+```
 
 ## STEP 7: Install the API ##
 
 Run the following script to create the mailgun objects in your schema, the queue and scheduler job:
-
 ```
 @install.sql
 ```
 
-> *Note:* if you get compilation errors like "`PLS-00322: declaration of a constant 'x' must contain an initialization assignment`", it's probably because you forgot to edit the package body as per [step 6](Installation#step-6-enter-your-mailgun-parameters) above.
+If you have Logger installed, you may use this version instead to get the instrumented version:
+```
+@install_with_logger.sql
+```
 
 ## STEP 8: Test the API ##
 
