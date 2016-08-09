@@ -455,7 +455,7 @@ Get email statistics.
 * **p_end_time** - default is now
 * **p_duration** - time counting backwards from p_end_time in units of p_resolution, e.g. 7 days
 
-Returns an array of `t_mailgun_stat` which comprises the following attributes:
+Returns a pipelined array of `t_mailgun_stat` which comprises the following attributes:
 
 * **stat_datetime** - date/time
 * **resolution** - hour, day or month
@@ -515,7 +515,7 @@ Get email statistics for a tag.
 * **p_end_time** - default is now
 * **p_duration** - time counting backwards from p_end_time in units of p_resolution, e.g. 7 days
 
-Returns an array of `t_mailgun_stat` which comprises the following attributes:
+Returns a pipelined array of `t_mailgun_stat` which comprises the following attributes:
 
 * **stat_datetime** - date/time
 * **resolution** - hour, day or month
@@ -787,6 +787,7 @@ Set up the system or update your mailgun parameters. This updates the `mailgun_s
 * **p_log_retention_days** - number of days to retain email logs (used by [`purge_logs`](#procedure-purge_logs))
 * **p_default_sender_name** - default sender name (only used if default sender email is used; optional)
 * **p_default_sender_email** - default sender email address (used if p_from_email is left blank)
+* **p_queue_expiration** - failed emails wait in the queue for this many seconds (default is 24 hours)
 
 For more info, refer to the [Installation instructions](Installation).
 
@@ -817,19 +818,14 @@ begin
 end;
 ```
 
-Set a custom log retention period:
-```
-begin
-  mailgun_pkg.init (p_log_retention_days => 25);
-end;
-```
-
-Set a default sender:
+Set the other optional parameters:
 ```
 begin
   mailgun_pkg.init
-    (p_default_sender_name => 'Postmaster'
-    ,p_default_sender_email => 'postmaster@example.com');
+    (p_log_retention_days   => 25
+    ,p_default_sender_name  => 'Postmaster'
+    ,p_default_sender_email => 'postmaster@example.com'
+    ,p_queue_expiration     => (48 * 60 * 60));
 end;
 ```
 
