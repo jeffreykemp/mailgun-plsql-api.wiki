@@ -33,7 +33,7 @@
 * [PROCEDURE update_tag](#procedure-update_tag) *release 0.6*
 * [PROCEDURE delete_tag](#procedure-delete_tag) *release 0.6*
 
-**Suppressions**
+**Suppressions** (bounces, unsubscribes, and spam complaints)
 * [FUNCTION get_suppressions](#function-get_suppressions) *release 0.6*
 * [PROCEDURE delete_bounce](#procedure-delete_bounce) *release 0.6*
 * [PROCEDURE add_unsubscribe](#procedure-add_unsubscribe) *release 0.6*
