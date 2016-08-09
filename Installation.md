@@ -129,7 +129,7 @@ Alternatively, if you don't have Logger installed, run this instead:
 
 ## STEP 7: Setup your mailgun parameters ##
 
-Run the following to set your mailgun parameters:
+Run [`init`](API-Reference#procedure-init) to set your mailgun parameters:
 ```
 begin
   mailgun_pkg.init
