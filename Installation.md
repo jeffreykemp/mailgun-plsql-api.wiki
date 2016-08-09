@@ -115,7 +115,19 @@ If your schema has an older version of the mailgun API installed, uninstall it u
 
 > WARNING: this will drop all old email logs and any emails waiting in the queue to be processed.
 
-## STEP 6: Setup your mailgun parameters ##
+## STEP 6: Install the API ##
+
+If you have [Logger](https://github.com/OraOpenSource/Logger) installed, run this to create the mailgun objects in your schema, create the queue and scheduler jobs:
+```
+@install_with_logger.sql
+```
+
+Alternatively, if you don't have Logger installed, run this instead:
+```
+@install.sql
+```
+
+## STEP 7: Setup your mailgun parameters ##
 
 Run the following to set your mailgun parameters:
 ```
@@ -144,18 +156,6 @@ begin
   mailgun_pkg.init
     (p_api_url => 'http://api.mydomain.com/mailgun/v3/');
 end;
-```
-
-## STEP 7: Install the API ##
-
-Run the following script to create the mailgun objects in your schema, the queue and scheduler job:
-```
-@install.sql
-```
-
-If you have Logger installed, you may use this version instead to get the instrumented version:
-```
-@install_with_logger.sql
 ```
 
 ## STEP 8: Test the API ##
