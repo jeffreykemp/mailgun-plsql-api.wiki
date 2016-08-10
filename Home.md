@@ -1,6 +1,6 @@
 ### CONTENTS ###
 
-* **[Why use the Mailgun API?](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/Why-use-the-Mailgun-APIF)**
+* **[Why use the Mailgun API?](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/Why-use-the-Mailgun-API)**
 
 * **[Installation Instructions](https://github.com/jeffreykemp/mailgun-plsql-api/wiki/Installation)**
 
