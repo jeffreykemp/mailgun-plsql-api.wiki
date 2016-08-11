@@ -28,7 +28,7 @@
 ```
 To run these grants you can use [this script](/jeffreykemp/mailgun-plsql-api/blob/master/grants.sql) if you wish.
 
-The package also uses the following Apex packages, which are usually granted to public already anyway: `apex_debug`, `apex_json`, and `apex_util`.
+The package also uses the following Apex packages, which are usually granted to public already anyway: `apex_json`, and `apex_util`.
 
 ## STEP 3: Set up https connectivity to Mailgun server ##
 
