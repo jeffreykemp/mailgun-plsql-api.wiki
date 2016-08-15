@@ -22,7 +22,6 @@
     grant execute on dbms_aq to myschema;
     grant execute on dbms_aqadm to myschema;
     grant execute on dbms_job to myschema;
-    grant execute on dbms_output to myschema;
     grant execute on dbms_scheduler to myschema;
     grant execute on dbms_utility to myschema;
     grant execute on utl_http to myschema;
