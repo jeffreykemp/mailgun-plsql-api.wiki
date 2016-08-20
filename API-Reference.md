@@ -42,7 +42,9 @@
 
 **Other**
 * [PROCEDURE init](#procedure-init)
->* [PROCEDURE send_test_email](#procedure-send_test_email)
+
+> * v0.7 PROCEDURE send_test_email
+
 * [Constants](#constants)
 
 ## FUNCTION email_is_valid ##
