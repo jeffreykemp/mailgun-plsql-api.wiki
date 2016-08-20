@@ -23,7 +23,6 @@
     grant execute on dbms_aqadm to myschema;
     grant execute on dbms_job to myschema;
     grant execute on dbms_scheduler to myschema;
-    grant execute on dbms_utility to myschema;
     grant execute on utl_http to myschema;
 ```
 To run these grants you can use [this script](/jeffreykemp/mailgun-plsql-api/blob/master/grants.sql) if you wish.
