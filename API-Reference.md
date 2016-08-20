@@ -42,6 +42,7 @@
 
 **Other**
 * [PROCEDURE init](#procedure-init)
+>* [PROCEDURE send_test_email](#procedure-send_test_email)
 * [Constants](#constants)
 
 ## FUNCTION email_is_valid ##
@@ -762,6 +763,9 @@ Set up the system or update your mailgun parameters. This updates the `mailgun_s
 * **p_default_sender_email** - default sender email address (used if p_from_email is left blank)
 * **p_queue_expiration** - failed emails wait in the queue for this many seconds (default is 24 hours)
 
+>* v0.7 **p_prod_instance_name** - global_name for your production database instance (all other instances will be treated as non-prod)
+>* v0.7 **p_non_prod_recipient** - If set, emails in non-prod instances have recipients replaced with this. If not set, emails are suppressed in non-prod instances.
+
 For more info, refer to the [Installation instructions](Installation).
 
 Set your mailgun parameters:
@@ -801,6 +805,24 @@ begin
     ,p_queue_expiration     => (48 * 60 * 60));
 end;
 ```
+
+> ## v0.7 PROCEDURE send_test_email ##
+
+> Send a test email. Use this to test whether your system is able to connect to Mailgun and send an email. This bypasses the queue and connects directly. Optionally, you can test different settings without needing to change them permanently.
+
+> All parameters are optional except for p_to_email.
+
+>* **p_from_name** - sender's name; if both this and p_from_email are null, the default sender name is used
+>* **p_from_email** - sender's email; if null, the default sender email address is used
+>* **p_to_name** - recipient name
+>* **p_to_email** - (required) recipient email address
+>* **p_subject** - if null, a subject will be generated
+>* **p_message** - if null, a message will be generated
+>* **p_private_api_key** - Mailgun secret API key to use instead of the stored setting
+>* **p_my_domain** - an alternative domain to use instead of the stored setting
+>* **p_api_url** - alternative API url to use instead of the stored setting
+>* **p_wallet_path** - alternative wallet path to use instead of the stored setting
+>* **p_wallet_password** - alternative wallet password to use instead of the stored setting
 
 ## Constants ##
 
