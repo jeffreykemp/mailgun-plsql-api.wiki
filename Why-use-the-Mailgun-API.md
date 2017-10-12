@@ -20,4 +20,4 @@ You can send emails using SMTP via any mail server, so why use this PL/SQL API f
 
 * **Easily integrated**
 
-  For existing interfaces (e.g. Oracle Apex) that use SMTP, it's easy to set it up so that they work seamlessly with Mailgun too.
+  For existing interfaces (e.g. Oracle APEX) that use SMTP, it's easy to set it up so that they work seamlessly with Mailgun too.
