@@ -19,6 +19,7 @@
 * [PROCEDURE push_queue](#procedure-push_queue)
 * [PROCEDURE create_job](#procedure-create_job)
 * [PROCEDURE drop_job](#procedure-drop_job)
+* [PROCEDURE purge_queue](#procedure-purge_queue)
 * [PROCEDURE purge_logs](#procedure-purge_logs)
 * [PROCEDURE create_purge_job](#procedure-create_purge_job)
 * [PROCEDURE drop_purge_job](#procedure-drop_purge_job)
@@ -42,8 +43,7 @@
 
 **Other**
 * [PROCEDURE init](#procedure-init)
-
-> * v0.7 PROCEDURE send_test_email
+* [PROCEDURE send_test_email](#procedure-send_test_email)
 
 * [Constants](#constants)
 
@@ -764,9 +764,12 @@ Set up the system or update your mailgun parameters. This updates the `mailgun_s
 * **p_default_sender_name** - default sender name (only used if default sender email is used; optional)
 * **p_default_sender_email** - default sender email address (used if p_from_email is left blank)
 * **p_queue_expiration** - failed emails wait in the queue for this many seconds (default is 24 hours)
-
->* v0.7 **p_prod_instance_name** - global_name for your production database instance (all other instances will be treated as non-prod)
->* v0.7 **p_non_prod_recipient** - If set, emails in non-prod instances have recipients replaced with this. If not set, emails are suppressed in non-prod instances.
+* **p_prod_instance_name** - global_name for your production database instance (all other instances will be treated as non-prod)
+* **p_non_prod_recipient** - If set, emails in non-prod instances have recipients replaced with this. If not set, emails are suppressed in non-prod instances.
+* **p_required_sender_domain** - If set, all recipients must be in this domain
+* **p_recipient_whitelist** - If set, all recipients must be in this whitelist of email addresses separated by semicolons (;)
+* **p_whitelist_action** - If `'suppress'`, emails to non-whitelist recipients are dropped silently. If `'raise_exception'`, emails to non-whitelist recipients will cause an exception to be raised. If set to an email address, emails to non-whitelist recipients will be redirected to this email address instead.
+* **p_max_email_size_mb** - maximum email size (in mb) allowed (default is null; null means API does no checking but leaves it up to Mailgun)
 
 For more info, refer to the [Installation instructions](Installation).
 
@@ -808,23 +811,23 @@ begin
 end;
 ```
 
-> ## v0.7 PROCEDURE send_test_email ##
+## PROCEDURE send_test_email ##
 
-> Send a test email. Use this to test whether your system is able to connect to Mailgun and send an email. This bypasses the queue and connects directly. Optionally, you can test different settings without needing to change them permanently.
+Send a test email. Use this to test whether your system is able to connect to Mailgun and send an email. This bypasses the queue and connects directly. Optionally, you can test different settings without needing to change them permanently.
 
-> All parameters are optional except for p_to_email.
+All parameters are optional except for p_to_email.
 
->* **p_from_name** - sender's name; if both this and p_from_email are null, the default sender name is used
->* **p_from_email** - sender's email; if null, the default sender email address is used
->* **p_to_name** - recipient name
->* **p_to_email** - (required) recipient email address
->* **p_subject** - if null, a subject will be generated
->* **p_message** - if null, a message will be generated
->* **p_private_api_key** - Mailgun secret API key to use instead of the stored setting
->* **p_my_domain** - an alternative domain to use instead of the stored setting
->* **p_api_url** - alternative API url to use instead of the stored setting
->* **p_wallet_path** - alternative wallet path to use instead of the stored setting
->* **p_wallet_password** - alternative wallet password to use instead of the stored setting
+* **p_from_name** - sender's name; if both this and p_from_email are null, the default sender name is used
+* **p_from_email** - sender's email; if null, the default sender email address is used
+* **p_to_name** - recipient name
+* **p_to_email** - (required) recipient email address
+* **p_subject** - if null, a subject will be generated
+* **p_message** - if null, a message will be generated
+* **p_private_api_key** - Mailgun secret API key to use instead of the stored setting
+* **p_my_domain** - an alternative domain to use instead of the stored setting
+* **p_api_url** - alternative API url to use instead of the stored setting
+* **p_wallet_path** - alternative wallet path to use instead of the stored setting
+* **p_wallet_password** - alternative wallet password to use instead of the stored setting
 
 ## Constants ##
 
@@ -843,11 +846,18 @@ mailgun_pkg.recipient_email      = %recipient.email%
 You may use the following constant when sending a date as a formatted string to be interpreted by mailgun's API:
 
 ```
-mailgun_pkg.datetime_format      = Dy, dd Mon yyyy hh24:mi:ss tzh:tzm
+mailgun_pkg.datetime_format = Dy, dd Mon yyyy hh24:mi:ss tzh:tzm
 ```
 
 You may use the following constant if you don't have access to `UTL_TCP.CRLF`:
 
 ```
-mailgun_pkg.crlf                 = CRLF
+mailgun_pkg.crlf = CRLF
+```
+
+You may use the following constants when setting `p_recipient_whitelist`:
+
+```
+mailgun_pkg.whitelist_suppress        = suppress
+mailgun_pkg.whitelist_raise_exception = raise_exception
 ```
