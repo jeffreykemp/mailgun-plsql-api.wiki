@@ -834,25 +834,25 @@ All parameters are optional except for p_to_email.
 You may use the following constants to insert these substitution strings in your email subject or message. These are interpreted by Mailgun.
 
 ```
-mailgun_pkg.unsubscribe_link_all = %unsubscribe_url%
-mailgun_pkg.unsubscribe_link_tag = %tag_unsubscribe_url%
-mailgun_pkg.recipient_name       = %recipient.name%
-mailgun_pkg.recipient_first_name = %recipient.first_name%
-mailgun_pkg.recipient_last_name  = %recipient.last_name%
-mailgun_pkg.recipient_id         = %recipient.id%
-mailgun_pkg.recipient_email      = %recipient.email%
+mailgun_pkg.unsubscribe_link_all      = %unsubscribe_url%
+mailgun_pkg.unsubscribe_link_tag      = %tag_unsubscribe_url%
+mailgun_pkg.recipient_name            = %recipient.name%
+mailgun_pkg.recipient_first_name      = %recipient.first_name%
+mailgun_pkg.recipient_last_name       = %recipient.last_name%
+mailgun_pkg.recipient_id              = %recipient.id%
+mailgun_pkg.recipient_email           = %recipient.email%
 ```
 
 You may use the following constant when sending a date as a formatted string to be interpreted by mailgun's API:
 
 ```
-mailgun_pkg.datetime_format = Dy, dd Mon yyyy hh24:mi:ss tzh:tzm
+mailgun_pkg.datetime_format           = Dy, dd Mon yyyy hh24:mi:ss tzh:tzm
 ```
 
 You may use the following constant if you don't have access to `UTL_TCP.CRLF`:
 
 ```
-mailgun_pkg.crlf = CRLF
+mailgun_pkg.crlf                      = CRLF
 ```
 
 You may use the following constants when setting `p_recipient_whitelist`:
