@@ -122,7 +122,7 @@ Parameters are:
 * **p_cc** - email address(es) to CC (carbon copy) the email to
 * **p_bcc** - email address(es) to BCC (blind carbon copy) the email to
 * **p_subject** - (required) subject line
-* **p_message** - (required) message body - html allowed
+* **p_message** - (required) message body - html allowed (CLOB)
 * **p_tag** - tag for this message (useful for topic-specific unsubscribe functionality)
 * **p_mail_headers** - json structure of tag/value pairs (see example below)
 * **p_priority** - priority for the queue; lower numbers are pulled from the queue first. Default is 3.
