@@ -43,12 +43,31 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
 
 **NETWORK ACL example (method 1)**
 
+Oracle 12cR1 and later:
+
+```
+  begin
+    dbms_network_acl_admin.append_host_ace(
+      host       => 'api.mailgun.net',
+      lower_port => 443,
+      upper_port => 443,
+      ace        => xs$ace_type(
+                      privilege_list => xs$name_list('connect'),
+                      principal_name => 'YOURSCHEMA', -- put your schema here
+                      principal_type => xs_acl.ptype_db)
+      ); 
+  end;
+  /
+```
+
+Oracle 11gR2 and earlier:
+
 ```
   begin
     dbms_network_acl_admin.create_acl (
       acl          => 'mailgun.xml', 
       description  => 'Mailgun API',
-      principal    => 'yourschema', -- put your schema here
+      principal    => 'YOURSCHEMA', -- put your schema here
       is_grant     => true, 
       privilege    => 'connect');
     dbms_network_acl_admin.assign_acl (
@@ -83,12 +102,31 @@ Your Oracle database server needs to be able to connect to the Mailgun API via S
 
 **NETWORK ACL example (method 2)**
 
+Oracle 12cR1 and later:
+
+```
+  begin
+    dbms_network_acl_admin.append_host_ace(
+      host       => 'api.mydomain.com',
+      lower_port => 80,
+      upper_port => 80,
+      ace        => xs$ace_type(
+                      privilege_list => xs$name_list('connect'),
+                      principal_name => 'YOURSCHEMA', -- put your schema here
+                      principal_type => xs_acl.ptype_db)
+      ); 
+  end;
+  /
+```
+
+Oracle 11gR2 and earlier:
+
 ```
   begin
     dbms_network_acl_admin.create_acl (
       acl          => 'mailgun.xml', 
       description  => 'Mailgun API',
-      principal    => 'yourschema', -- put your schema here
+      principal    => 'YOURSCHEMA', -- put your schema here
       is_grant     => true, 
       privilege    => 'connect');
     dbms_network_acl_admin.assign_acl (
